@@ -1,0 +1,38 @@
+{
+  "name": "dsh-connectors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DIVA 技能与连接器管理面板（VIVY工具）：内置能力、技能与 MCP 接宿主真实状态；技能可启停/编辑/新建/删除，MCP 服务器可增删启停并逐工具开关（引擎搬自 dsh-plugin-tool-management v0.23.0，MIT）；MSP 与 PENS 当前为页面预览。",
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "skills.js",
+    "mcp.js",
+    "mcp",
+    "http-util.js",
+    "google-assistant.js",
+    "google-connection.js",
+    "google-mail-tools.js",
+    "gmail-source.js",
+    "mail-filter.js",
+    "google-client.json",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  }
+}
