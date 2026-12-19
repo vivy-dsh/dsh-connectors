@@ -1,19 +1,12 @@
-import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
+import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { createGoogleConnection } from './google-connection.js'
-import { registerGoogleMailTools } from './google-mail-tools.js'
-import { createGmailSource, gmailWatchStatus } from './gmail-source.js'
-import { createMailFilterHandler, FilterError, generateFilterPlan } from './mail-filter.js'
 import { createSkillsHandler, createSkillsManager, SKILLS_PREFIX } from './skills.js'
 import { createMcpHandler, MCP_PREFIX } from './mcp.js'
 import { createMcpHost } from './mcp/host.js'
-import { readJsonBody, send } from './http-util.js'
+import { send } from './http-util.js'
 
 export const name = 'dsh-connectors'
-export const inject = ['webServer', 'connection', 'credentials', 'agents', 'tools']
-const prefix = '/dsh-connectors/api/google'
+export const inject = ['webServer', 'connection', 'agents', 'tools']
 
 /** 当前 profile：`cordis.patch.yml` 在哪个 profile 目录下就拿哪个（本仓是 `superagent-local`）。 */
 function resolveProfileName(root) {
@@ -33,77 +26,10 @@ function resolveProfileName(root) {
   return 'default'
 }
 
-function packagedClient() {
-  try {
-    return JSON.parse(readFileSync(new URL('./google-client.json', import.meta.url), 'utf8')).installed ?? {}
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error
-    return {}
-  }
-}
-
 export function apply(ctx) {
   const root = process.env.DSH_HOME
   const dir = join(root, 'connectors')
   mkdirSync(dir, { recursive: true })
-  const envId = process.env.DIVA_GOOGLE_CLIENT_ID
-  const envSecret = process.env.DIVA_GOOGLE_CLIENT_SECRET
-  const desktop = envId || envSecret ? { client_id: envId, client_secret: envSecret } : packagedClient()
-  const google = createGoogleConnection({
-    dbPath: join(dir, 'google.sqlite'),
-    credentials: ctx.get('credentials'),
-    client: {
-      id: desktop.client_id,
-      secret: desktop.client_secret,
-    },
-    async timeZone() {
-      try {
-        const config = JSON.parse(await readFile(join(root, 'daily', 'config.json'), 'utf8'))
-        new Intl.DateTimeFormat('en', { timeZone: config.timeZone })
-        return config.timeZone ?? 'Asia/Shanghai'
-      } catch {
-        return 'Asia/Shanghai'
-      }
-    },
-  })
-  ctx.provide('googleBriefing', {
-    async availability() {
-      const { gmail, calendar } = await google.status()
-      return { gmail: gmail.granted && gmail.enabled, calendar: calendar.granted && calendar.enabled }
-    },
-    searchMail: google.searchMail,
-    calendar: google.calendarBusyAt,
-  })
-  ctx.provide('googleUserInsight', {
-    async account() {
-      const { account, gmail } = await google.status()
-      return account && gmail.granted && gmail.enabled
-        ? createHash('sha256').update(account.toLowerCase()).digest('hex') : null
-    },
-    searchMail: google.searchMail,
-  })
-  const unregisterMailTools = registerGoogleMailTools(ctx, google, () => gmailWatchStatus(ctx, google))
-  const sourceScope = createGmailSource(ctx, google)
-  /** Superagent 的 settings 是唯一写入口；它没起来时明说，不退化成写文件。 */
-  const orchestrator = () => {
-    const service = ctx.get('orchestrator')
-    if (!service?.settings) throw new FilterError('source_missing', 503, 'Superagent 还没就绪，暂时不能写筛选')
-    return service
-  }
-  const mailFilter = createMailFilterHandler({
-    readBlock: () => orchestrator().settings.block('source:gmail'),
-    saveBlock: (value, revision) => orchestrator().settings.save('source:gmail', value, revision, 'panel'),
-    async generate(preference, signal) {
-      const llm = ctx.get('llm')
-      if (typeof llm?.stream !== 'function') throw new FilterError('llm_unavailable', 503, 'LLM 服务还没就绪，稍后再试')
-      return generateFilterPlan({
-        preference,
-        selection: ctx.get('agentDefaultModel')?.currentSelection?.(),
-        stream: llm.stream.bind(llm),
-        signal,
-      })
-    },
-  })
   const skills = createSkillsManager({ dshHome: root, cwd: process.cwd(), service: ctx.get('skills') })
   const skillsHandler = createSkillsHandler(skills)
   const mcpHost = createMcpHost({ dshHome: root, profileName: resolveProfileName(root), tools: ctx.get('tools') })
@@ -125,55 +51,6 @@ export function apply(ctx) {
     }
     return null
   }
-  const dispose = webServer.register({
-    kind: 'prefix', path: prefix,
-    async handler(req, res) {
-      const blocked = localGuard(req)
-      if (blocked) return send(res, blocked.status, { error: blocked.error })
-      const host = String(req.headers.host ?? '').toLowerCase()
-      const url = new URL(req.url, 'http://' + host)
-      if (url.pathname === prefix + '/mail-filter') {
-        try {
-          const { account } = await google.status()
-          const body = req.method === 'POST' ? await readJsonBody(req) : undefined
-          const result = await mailFilter({ method: req.method, body, connected: Boolean(account) })
-          return send(res, result.status, result.body)
-        } catch (error) {
-          const status = Number.isInteger(error?.status) ? error.status : 400
-          return send(res, status, {
-            ok: false,
-            code: error?.code ?? 'bad_request',
-            message: error?.message ?? String(error),
-          })
-        }
-      }
-      try {
-        const operation = url.pathname.slice(prefix.length)
-        if (req.method === 'POST') {
-          switch (operation) {
-            case '/connect': await google.start(); break
-            case '/cancel': google.cancel(); break
-            case '/disconnect': await google.disconnect(); break
-            case '/gmail/sync': await google.sync(); break
-            case '/calendar/check': await google.checkCalendar(); break
-            case '/gmail/enabled':
-            case '/calendar/enabled': {
-              const value = url.searchParams.get('value')
-              if (value !== 'true' && value !== 'false') return send(res, 400, { error: '无效开关值' })
-              await google.enable(operation.split('/')[1], value === 'true')
-              break
-            }
-            default: return send(res, 404, { error: '未知操作' })
-          }
-        } else if (req.method !== 'GET' || operation !== '/status') {
-          return send(res, 404, { error: '未知操作' })
-        }
-        return send(res, 200, await google.status())
-      } catch (error) {
-        return send(res, 400, { error: error.message })
-      }
-    },
-  })
   const disposeSkills = webServer.register({
     kind: 'prefix', path: SKILLS_PREFIX,
     async handler(req, res) {
@@ -225,17 +102,8 @@ export function apply(ctx) {
       mcpHost.dispose()
     }
   }, 'MCP 工具可见性与执行拦截')
-  ctx.effect(() => {
-    const timer = setInterval(() => google.tick(), 15_000).unref()
-    google.tick()
-    return async () => {
-      clearInterval(timer)
-      dispose()
-      disposeSkills()
-      disposeMcp()
-      unregisterMailTools()
-      try { await sourceScope?.dispose() }
-      finally { await google.close() }
-    }
-  }, 'Google connector routes and polling')
+  ctx.effect(() => () => {
+    disposeSkills()
+    disposeMcp()
+  }, '技能与连接器 routes')
 }

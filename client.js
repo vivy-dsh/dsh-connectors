@@ -81,9 +81,9 @@ window.__ModuleLoader__.load({
 .dcon-item-title{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dcon-item-desc{font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary,rgba(0,0,0,.72))}
 .dcon-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--dsw-alias-label-tertiary,rgba(0,0,0,.55));align-items:center}
-.dcon-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:rgba(127,127,127,.10);border-radius:4px;padding:1px 5px}
+.dcon-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:rgba(127,127,127,.10);border-radius:4px;padding:1px 5px;color:var(--dsw-alias-label-primary,#1f2329)}
 .dcon-badge{display:inline-flex;align-items:center;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px;background:rgba(127,127,127,.14);color:var(--dsw-alias-label-secondary,rgba(0,0,0,.72));font-weight:500}
-.dcon-badge.ok{background:rgba(47,191,113,.16);color:var(--dsw-alias-state-success-primary,#1d8a50)}
+.dcon-badge.ok{background:rgba(47,191,113,.16);color:var(--dsw-alias-label-primary,#1f2329)}
 .dcon-badge.warn{background:rgba(255,176,32,.18);color:var(--dsw-alias-state-warn-label,#9a6300)}
 .dcon-badge.bad{background:rgba(229,72,77,.14);color:var(--dsw-alias-state-error-primary,#d94a4a)}
 .dcon-badge.info{background:rgba(31,111,235,.14);color:var(--dsw-alias-brand-text,#1f5bd6)}
@@ -104,7 +104,7 @@ window.__ModuleLoader__.load({
 .dcon-foot{flex:none;padding:10px 22px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.06));border-top:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.22));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dcon-foot .spacer{flex:1}
 .dcon-dirty{color:var(--dsw-alias-state-warn-label,#9a6300);font-size:12px}
-.dcon-ok{color:var(--dsw-alias-state-success-primary,#1d8a50);font-size:12px}
+.dcon-ok{color:var(--dsw-alias-label-secondary,rgba(0,0,0,.72));font-size:12px}
 .dcon-toast{font-size:12px;color:var(--dsw-alias-label-secondary,rgba(0,0,0,.72))}
 /* 操作回执浮在面板右下角：底部栏撤掉后，技能页的「已保存 / 已移入回收站」仍然看得见。 */
 .dcon-app{position:relative}
@@ -123,9 +123,9 @@ window.__ModuleLoader__.load({
 .dcon-mcp-stats{display:flex;gap:16px;font-size:12px;color:var(--dsw-alias-label-secondary,rgba(0,0,0,.72));flex-wrap:wrap}
 .dcon-mcp-stats b{font-weight:650;color:var(--dsw-alias-label-primary,#1f2329)}
 .dcon-mcp-actions{display:flex;gap:8px;flex-wrap:wrap}
-.dcon-group{border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.22));border-radius:10px;overflow:hidden;margin-bottom:10px}
-.dcon-group-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(127,127,127,.06);font-size:12px;font-weight:600;cursor:pointer;user-select:none}
-.dcon-group-head .dcon-badge{margin-left:2px}
+.dcon-mcp-group{border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.22));border-radius:10px;overflow:hidden;margin-bottom:10px}
+.dcon-mcp-group-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(127,127,127,.06);font-size:12px;font-weight:600;cursor:pointer;user-select:none}
+.dcon-mcp-group-head .dcon-badge{margin-left:2px}
 .dcon-mcp-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.16))}
 /* MCP 列表行首的裸圆点：和页头的胶囊状态点同名会互相打穿（曾把胶囊压成 8px、文字溢出）。 */
 .dcon-led{width:8px;height:8px;border-radius:999px;flex:0 0 auto;background:rgba(127,127,127,.5)}
@@ -148,6 +148,40 @@ window.__ModuleLoader__.load({
 /* MCP 页的行是「键：值」形态（路径/命令/密钥掩码），用等宽字；别让它漏到概览卡片上。 */
 .dcon-mcp .dcon-kv{font-size:11.5px;line-height:17px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 .dcon-tag{font-size:11px;line-height:16px;padding:1px 6px;border-radius:4px;background:rgba(127,127,127,.14);color:var(--dsw-alias-label-secondary,rgba(0,0,0,.72))}
+/* MSP：核心与网络控制台。结构复用 dcon-*，这里只补关系图、行与表单的专属类。 */
+.dcon-msp-graph{display:block;width:100%;height:auto;max-height:340px;color:var(--dsw-alias-label-secondary,rgba(0,0,0,.65))}
+.dcon-msp-graph text{fill:currentColor}
+.dcon-msp-graph .dcon-msp-graph-caption{font-size:10px;opacity:.55}
+.dcon-msp-graph .dcon-msp-graph-legend{font-size:10px;opacity:.55}
+.dcon-msp-graph .dcon-msp-graph-node-count{font-size:10px;opacity:.85}
+.dcon-msp-graph .dcon-msp-graph-node-label{font-size:10.5px;opacity:.8}
+.dcon-msp-graph .dcon-msp-graph-node-label.offline{opacity:.5}
+.dcon-msp-graph .dcon-msp-graph-self-text{fill:var(--dsw-alias-label-primary-foreground,#fff);font-size:10.5px}
+.dcon-msp-graph .dcon-msp-graph-self-halo{fill:var(--dsw-alias-brand-primary,#2f6fed);opacity:.16}
+.dcon-msp-graph .dcon-msp-graph-self{fill:var(--dsw-alias-brand-primary,#2f6fed)}
+.dcon-msp-graph .dcon-msp-graph-self-label{font-size:10px;opacity:.6}
+.dcon-msp-graph .dcon-msp-graph-a2a{fill:var(--dsw-alias-brand-primary,#2f6fed);font-size:9px;font-weight:600}
+.dcon-msp-graph .dcon-msp-graph-node-a2a-label{fill:var(--dsw-alias-brand-primary,#2f6fed);font-size:10.5px}
+.dcon-msp-edge{fill:none;stroke-linecap:round;opacity:.95}
+.dcon-msp-edge.observed{stroke:var(--dsw-alias-brand-primary,#2f6fed);stroke-width:2}
+.dcon-msp-edge.reported{stroke:var(--dsw-alias-state-success-primary,#1d8a50);stroke-width:1.8}
+.dcon-msp-edge.inferred{stroke:rgba(127,127,127,.55);stroke-width:1.2;stroke-dasharray:5 4;opacity:.7}
+.dcon-msp-node{fill:transparent;stroke:rgba(127,127,127,.6);stroke-width:1.6;stroke-dasharray:3 3}
+.dcon-msp-node.online{fill:var(--dsw-alias-bg-layer-3,rgba(127,127,127,.09));stroke:var(--dsw-alias-state-success-primary,#1d8a50);stroke-dasharray:none}
+.dcon-msp-node.a2a{stroke:var(--dsw-alias-brand-primary,#2f6fed);stroke-width:2.2}
+.dcon-msp-node.a2a.offline{stroke:rgba(47,111,237,.45);stroke-dasharray:3 3}
+.dcon-msp-form{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.dcon-msp-input-path{width:170px}
+.dcon-msp-input-session{width:240px}
+.dcon-msp-input-throttle{width:64px}
+.dcon-msp-observed{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dcon-msp-pending-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dcon-msp-pending-form .dcon-input{flex:1;min-width:180px}
+.dcon-msp-call{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;font-size:12px}
+.dcon-msp-call+.dcon-msp-call{border-top:.5px solid var(--dsw-alias-border-l2,rgba(127,127,127,.22))}
+.dcon-msp-tool-list{display:flex;flex-direction:column;margin-top:2px}
+.dcon-msp-tool-list .dcon-tool-row:first-child{border-top:none}
+.dcon-msp-node-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:760px){
   .dcon-head,.dcon-body,.dcon-foot{padding-left:14px;padding-right:14px}
   .dcon-tabs{padding-left:8px;padding-right:8px}
@@ -160,14 +194,8 @@ window.__ModuleLoader__.load({
         nav: '技能与连接器',
         kicker: 'DIVA · Skills & Connectors',
         title: '技能与连接器',
-        sub: '在一个工作台里查看和管理内置能力、技能、MCP、MSP 与 PENS 接入。',
-        previewBadge: '内置能力 / 技能 / MCP 已接真实状态',
-        prototypeBanner: '「技能」读取宿主技能注册表：启停写回 SKILL.md 的 disable-model-invocation / user-invocable，由宿主 watcher 生效；「我的技能」（DSH_HOME/skills）可查看、编辑、新建、删除（删除移入回收站，可回滚）。「MCP」只列宿主里真正接上并注册了工具的服务器，没接时这一页显示空态。MSP、PENS 仍是页面预览。',
-        resetBtn: '恢复默认示例',
-        addBtn: '新建连接器（预览）',
+        sub: '在一个工作台里查看 MSP 核心与 MSP 网络控制台、技能、MCP 与 PENS 接入。',
         searchPlaceholder: '搜索名称、ID、协议或描述…',
-        savedLabel: '纯前端预览态（默认示例）',
-        dirtyLabel: '● 已有视图内改动（仅当前页面有效）',
         refreshBtn: '刷新',
         newSkillBtn: '新建技能',
         saveBtn: '保存',
@@ -179,12 +207,13 @@ window.__ModuleLoader__.load({
         viewBtn: '查看',
         skillsLoading: '正在读取技能…',
         skillsEmpty: '当前工作区没有技能。',
+        skillsDefaultEmpty: '默认视图没有自己的或自主进化的技能；系统级只读技能可点「显示系统级技能」查看。',
         mineGroup: '我的技能（DSH_HOME/skills，可改）',
+        evolvedGroup: '自主进化技能（continual-harness 发布，只读）',
         otherGroup: '系统级技能（内置 / 项目 / 插件注册，只读）',
         systemSkillsShow: '显示系统级技能',
         systemSkillsHide: '隐藏系统级技能',
-        systemSkillsNone: '没有系统级技能。',
-        overviewNote: '内置能力的 Gmail / Google Calendar、技能与 MCP 读取并写回宿主真实状态；MSP、PENS 仍是页面预览。',
+        overviewNote: 'MSP核心 与 MSP 网络控制台读宿主 MSP 实况；技能与 MCP 列 DIVA 自身接入；PENS 经 MSP 万能出口读取独立 PENS Host 实况。',
         surfaceModel: '模型可见',
         surfaceUser: '用户可调用',
         nameLabel: '技能名（kebab-case）',
@@ -194,20 +223,13 @@ window.__ModuleLoader__.load({
         readOnlyEdit: '这个技能不在我的技能目录里，内容只读；要改就先「复制为我的技能」。',
         registryIncomplete: '技能注册表本次读取不完整，列表可能缺项，点刷新重试。',
         pathLabel: '路径',
-        sourceLabel: '来源',
       },
       en: {
         nav: 'Skills & Connectors',
         kicker: 'DIVA · Skills & Connectors',
         title: 'Skills & Connectors',
-        sub: 'Inspect and organize built-in capabilities, skills, MCP, MSP, and PENS in one place.',
-        previewBadge: 'Built-ins / skills / MCP live',
-        prototypeBanner: 'Skills come from the host skill registry: toggles write disable-model-invocation / user-invocable into SKILL.md and the host watcher applies them. Skills under $DSH_HOME/skills can be viewed, edited, created, copied and deleted (moved to trash). MCP lists only servers that are actually connected and have registered tools; when none is mounted the tab stays and shows an empty state. MSP and PENS remain previews.',
-        resetBtn: 'Reset Demo State',
-        addBtn: 'Add Connector (Preview)',
+        sub: 'Inspect MSP Core, the MSP network console, DIVA skills, MCP, and PENS in one place.',
         searchPlaceholder: 'Search name, id, transport, or description…',
-        savedLabel: 'Client-only preview (default demo)',
-        dirtyLabel: '● In-memory preview changes',
         refreshBtn: 'Refresh',
         newSkillBtn: 'New skill',
         saveBtn: 'Save',
@@ -219,12 +241,13 @@ window.__ModuleLoader__.load({
         viewBtn: 'View',
         skillsLoading: 'Loading skills…',
         skillsEmpty: 'No skills in this workspace.',
+        skillsDefaultEmpty: 'No personal or autonomous-evolution skills are shown; use "Show system-level skills" to view read-only system skills.',
         mineGroup: 'My skills ($DSH_HOME/skills, editable)',
+        evolvedGroup: 'Autonomous-evolution skills (published by continual-harness, read-only)',
         otherGroup: 'System-level skills (bundled / project / plugin, read-only)',
         systemSkillsShow: 'Show system-level skills',
         systemSkillsHide: 'Hide system-level skills',
-        systemSkillsNone: 'No system-level skills.',
-        overviewNote: 'Gmail / Google Calendar, Skills and MCP read and write live host state; MSP and PENS remain previews.',
+        overviewNote: 'MSP Core and the MSP console read live MSP state; skills and MCP list DIVA-owned connections; PENS connects to the standalone PENS Host via MSP.',
         surfaceModel: 'Model visible',
         surfaceUser: 'User invocable',
         nameLabel: 'Name (kebab-case)',
@@ -234,7 +257,6 @@ window.__ModuleLoader__.load({
         readOnlyEdit: 'This skill lives outside my skills directory, so its content is read-only; copy it to my skills first.',
         registryIncomplete: 'The skill registry look-up was incomplete; refresh to retry.',
         pathLabel: 'Path',
-        sourceLabel: 'Source',
       },
     };
 
@@ -250,21 +272,20 @@ window.__ModuleLoader__.load({
 
     const CATEGORIES = [
       {
-        id: 'builtin',
-        label: '内置能力',
-        dotLabel: '内置',
-        badge: 'Built-in',
-        summary: '连接 Gmail 和 Google Calendar，分别管理邮件同步与日历忙闲。',
-        boundary: '由宿主与插件契约声明，权限与会话作用域受 Superagent Policy 与闸门插件约束。',
-        endpointLabel: '所属插件 / 模块',
+        id: 'mspcore',
+        label: 'MSP核心',
+        dotLabel: 'MSP',
+        badge: 'MSP Core',
+        summary: 'MSP 接入了哪些节点、它们映射出了哪些外部能力，以及 MSP 当前状态。',
+        boundary: '只读展示 /msp/state；节点启停、信号路由与通知在「MSP」页。',
       },
       {
         id: 'skills',
         label: '技能',
         dotLabel: '技能',
         badge: 'Skill',
-        summary: '真实读取宿主技能注册表：工作区 .dsh/skills、.agents/skills、DSH_HOME/skills 与插件注册的技能；启停写回 SKILL.md。',
-        boundary: '清单所有权归宿主技能注册表。面板只写 DSH_HOME/skills 下的文件（删除进回收站），插件与外部目录技能只读，可复制成自己的副本。',
+        summary: 'DIVA 自己的技能：DSH_HOME/skills 我的技能、工作区/项目/插件注册的系统技能，以及 continual-harness 自主进化发布的技能；启停写回 SKILL.md。',
+        boundary: '清单所有权归宿主技能注册表。面板只写 DSH_HOME/skills 下的文件（删除进回收站），插件、外部目录与自主进化技能只读，可复制成自己的副本；MSP 映射的外部能力不在这一页。',
         endpointLabel: '来源路径',
       },
       {
@@ -272,27 +293,26 @@ window.__ModuleLoader__.load({
         label: 'MCP',
         dotLabel: 'MCP',
         badge: 'MCP',
-        summary: 'MCP 服务器：清单读自 profile 与全局两张 cordis.patch.yml，保存、启停、逐工具开关都直接写那份补丁与它旁边的侧车，不需要手改 YAML。',
-        boundary: '写的是补丁文件（新增条目、启停覆盖块、逐工具停用表），改完要求宿主重启才装载；没有接服务器时这一页给空态，入口始终保留。',
+        summary: 'DIVA 自己接入的 MCP 服务器：清单读自 profile 与全局两张 cordis.patch.yml，保存、启停、逐工具开关都直接写那份补丁与它旁边的侧车，不需要手改 YAML。',
+        boundary: '只列 DIVA 自己的 MCP 接入，不含 MSP 节点映射的外部能力。写的是补丁文件（新增条目、启停覆盖块、逐工具停用表），改完要求宿主重启才装载；没有接服务器时这一页给空态，入口始终保留。',
         endpointLabel: '已注册工具',
       },
       {
         id: 'msp',
-        label: 'MSP',
+        label: 'MSP 网络',
         dotLabel: 'MSP',
         badge: 'MSP',
-        summary: 'MSP 服务协议连接器，用于挂载模型/外部服务提供方与结构化通道适配器。',
-        boundary: '二期将对接宿主服务注册表与凭据引用（refs），本页面先保留结构化接入视图。',
-        endpointLabel: '服务地址 / 通道',
+        summary: 'MSP 网络控制台（原独立 MSP 页）：节点/工具关系、节点启停、信号路由、通知开关、A2A 待处理与最近调用。',
+        boundary: '数据来自 dsh-msp 宿主的 /msp/* 路由；原来的独立侧栏入口已并入这里。',
       },
       {
         id: 'pens',
         label: 'PENS',
         dotLabel: 'PENS',
         badge: 'PENS',
-        summary: 'PENS 有独立客户端，脱离客户端也能用。这一页按套件（bundle）与能力（ability）两块组织，顶部显示 PENS-CENTER 的连接状态。',
-        boundary: '状态归应用、进度归 Agent、暴露权归宿主；本轮只做占位：CENTER 与客户端都未接入，这一页不写任何东西。',
-        endpointLabel: '应用句柄 / 总线',
+        summary: 'PENS Host 作为独立本机宿主运行能力包（MCP / MSP / 前后端一体 / 纯 SKILL），经 MSP 万能出口接入 DIVA 与 Superagent。',
+        boundary: '状态与生命周期归 PENS Host，DIVA 只做只读展示与审批确认；离线时如实显示离线，不伪造能力。',
+        endpointLabel: 'MSP 万能出口',
       },
     ];
 
@@ -301,122 +321,141 @@ window.__ModuleLoader__.load({
       ...CATEGORIES.map((c) => [c.id, c.label]),
     ];
 
-    const STATUS_TEXT = {
-      ready: { text: '就绪', cls: 'ok' },
-      standby: { text: '待接入', cls: 'warn' },
-      stopped: { text: '已停用', cls: '' },
-      error: { text: '异常', cls: 'bad' },
+    
+
+    
+
+    /* PENS 真实连接：经 /dsh-pens/api/* 读取本机独立 PENS Host（MSP 万能出口）的实况，离线时不伪造数据。 */
+    async function fetchPensSnapshot() {
+      const reqJson = async (url) => {
+        try {
+          const res = await fetch(url, { credentials: 'same-origin' });
+          const data = await res.json().catch(() => ({}));
+          return { ok: res.ok, status: res.status, data };
+        } catch (err) {
+          return { ok: false, status: 0, data: { error: { code: 'NETWORK_ERROR', message: String(err?.message || err) } } };
+        }
+      };
+      const [statusRes, catalogRes, skillsRes, approvalsRes] = await Promise.all([
+        reqJson('/dsh-pens/api/status'),
+        reqJson('/dsh-pens/api/catalog'),
+        reqJson('/dsh-pens/api/skills'),
+        reqJson('/dsh-pens/api/approvals'),
+      ]);
+      const online = Boolean(statusRes.ok && statusRes.data?.online);
+      return {
+        online,
+        status: statusRes.data || null,
+        abilities: online && Array.isArray(catalogRes.data?.abilities) ? catalogRes.data.abilities : [],
+        skills: online && Array.isArray(skillsRes.data?.skills) ? skillsRes.data.skills : [],
+        approvals: online && Array.isArray(approvalsRes.data?.approvals) ? approvalsRes.data.approvals : [],
+        error: online ? null : (statusRes.data?.last_error || catalogRes.data?.error?.message || 'PENS Host 离线'),
+      };
+    }
+    const isEvolvedSkill = (skill) => skill?.provider === 'harness-owner';
+    const isVisibleSkill = (skill) => skill?.editable === true || isEvolvedSkill(skill);
+    const PENS_SOURCE_LABEL = 'PENS 能力包';
+    const isPensSkill = (skill) => skill?.provider === 'pens' || skill?.source === 'pens';
+    const mspPeersOf = (state) => Array.isArray(state?.peers) ? state.peers : [];
+    const mspToolCountOf = (state) => mspPeersOf(state).reduce((sum, peer) => sum + (Array.isArray(peer.tools) ? peer.tools.length : 0), 0);
+    const mspAgentsOf = (state) => (Array.isArray(state?.a2a?.agents) ? state.a2a.agents : [])
+      .filter((agent) => agent.source === 'http' || (Array.isArray(agent.skills) && agent.skills.length > 0));
+    const mspEndpointText = (endpoint) => endpoint && typeof endpoint === 'object'
+      ? `${endpoint.host ?? '?'}:${endpoint.port ?? '?'}`
+      : String(endpoint ?? '—');
+    const mspUptimeText = (startedAt) => {
+      const age = Date.now() - Number(startedAt);
+      if (!Number.isFinite(age) || age < 0) return '—';
+      const minutes = Math.floor(age / 60000);
+      if (minutes < 1) return '不到 1 分钟';
+      const hours = Math.floor(minutes / 60);
+      return hours > 0 ? `${hours} 小时 ${minutes % 60} 分钟` : `${minutes} 分钟`;
     };
 
-    const INITIAL_ITEMS = [
-      // MSP
-      {
-        id: 'msp-world-gateway',
-        category: 'msp',
-        name: 'World Gateway MSP 适配器',
-        source: 'MSP Provider',
-        transport: 'msp-http',
-        endpoint: 'plugin://dsh-capability-hub/msp',
-        scope: 'TTS / ASR / Embedding / Realtime',
-        status: 'standby',
-        enabled: true,
-        capabilities: ['tts', 'asr', 'embedding', 'realtime'],
-        description: '将百炼 / MOSS 等多模态服务通过标准化 MSP 连接器槽位暴露给上游能力消费者。',
-      },
-      {
-        id: 'msp-external-bridge',
-        category: 'msp',
-        name: 'SurfCore 外部消息桥（QQ / B站）',
-        source: 'MSP Channel',
-        transport: 'msp-bridge',
-        endpoint: 'plugin://surfcore/channels',
-        scope: '外部消息收发与生物钟',
-        status: 'ready',
-        enabled: true,
-        capabilities: ['qq-bridge', 'bili-watch', 'identity-align'],
-        description: '外部平台消息通道与身份对齐适配器展示（真实启停仍由 SurfCore 面板托管）。',
-      },
-      // PENS
-    ];
-
-    /* PENS 占位数据：CENTER 与客户端都还没接，页面按「套件 / 能力」两块展示，能力列表同时喂给概览计数。 */
-    const PENS_BUNDLES = [
-      { id: 'bundle-writing', name: '写作套件', summary: '长文结构、改稿与润色', abilities: ['rewrite-paragraph', 'outline'] },
-      { id: 'bundle-research', name: '研究套件', summary: '检索、摘录与引用整理', abilities: ['web-clip'] },
-      { id: 'bundle-stage', name: '舞台套件', summary: '数字人动作与语音播报', abilities: ['stage-motion', 'stage-speak'] },
-    ];
-
-    const PENS_ABILITIES = [
-      { id: 'rewrite-paragraph', name: '改写段落', bundle: 'bundle-writing', actionClass: 'observe', access: '只读' },
-      { id: 'outline', name: '提纲生成', bundle: 'bundle-writing', actionClass: 'observe', access: '只读' },
-      { id: 'web-clip', name: '网页摘录', bundle: 'bundle-research', actionClass: 'act', access: '需授权' },
-      { id: 'stage-motion', name: '舞台动作', bundle: 'bundle-stage', actionClass: 'act', access: '需授权' },
-      { id: 'stage-speak', name: '语音播报', bundle: 'bundle-stage', actionClass: 'act', access: '需授权' },
-    ];
-
-    const pensBundleName = (id) => PENS_BUNDLES.find((bundle) => bundle.id === id)?.name ?? '未归属';
-
-    const PENS_ITEMS = PENS_ABILITIES.map((ability) => ({
-      id: 'pens-' + ability.id,
-      category: 'pens',
-      name: ability.name,
-      source: 'PENS-CENTER',
-      transport: 'pens-bus',
-      endpoint: `pens://abilities/${ability.id}`,
-      scope: `action_class: ${ability.actionClass} · ${ability.access}`,
-      status: 'standby',
-      enabled: false,
-      capabilities: [],
-      description: `${pensBundleName(ability.bundle)} 提供；CENTER 未接入，当前只是占位条目。`,
-    }));
-
-    function cloneItems(items) {
-      return items.map((item) => ({ ...item, capabilities: [...item.capabilities] }));
-    }
+    
 
     function StatusDot({ tone, children }) {
       const cls = tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : tone === 'bad' ? 'bad' : '';
       return h('span', { className: `dcon-dot ${cls}`.trim() }, h('i'), children);
     }
 
-    function OverviewView({ items, mcpStats, onGoTab, onOpenAdd }) {
-      // 每个格子的「启用/总数」口径一致：技能只算我自己的（系统级只读，默认列表里也不显示），
-      // MCP 用宿主清单里的真实条目与已装载数。
-      const cards = CATEGORIES.map((cat) => {
-        if (cat.id === 'mcp') {
-          return {
-            cat,
-            names: (mcpStats?.names ?? []).filter(Boolean),
-            active: mcpStats?.enabled ?? 0,
-            total: mcpStats?.total ?? 0,
-          };
-        }
-        const list = items.filter((x) => x.category === cat.id && (cat.id !== 'skills' || x.editable));
-        return {
-          cat,
-          names: list.map((x) => x.name.split('（')[0]),
-          active: list.filter((x) => x.enabled).length,
-          total: list.length,
-        };
-      });
-      const grandTotal = cards.reduce((sum, card) => sum + card.total, 0);
-      const grandActive = cards.reduce((sum, card) => sum + card.active, 0);
-
+    function OverviewView({ msp, mspError, skillState, mcpStats, pensSnapshot, onGoTab }) {
+      const peers = mspPeersOf(msp);
+      const online = peers.filter((peer) => peer.connected).length;
+      const tools = mspToolCountOf(msp);
+      const agents = mspAgentsOf(msp).length;
+      const visibleSkills = (skillState?.skills ?? []).filter(isVisibleSkill);
+      const pensOnline = Boolean(pensSnapshot?.online);
+      const pensAbilityCount = Array.isArray(pensSnapshot?.abilities) ? pensSnapshot.abilities.length : 0;
+      const pensSkillCount = Array.isArray(pensSnapshot?.skills) ? pensSnapshot.skills.length : 0;
+      const skillActive = visibleSkills.filter((skill) => skill.modelInvocable).length;
+      const mcpTotal = mcpStats?.total ?? 0;
+      const mcpActive = mcpStats?.enabled ?? 0;
+      const pending = Array.isArray(msp?.pendingInputs) ? msp.pendingInputs.length : 0;
+      const discovered = Array.isArray(msp?.discovered) ? msp.discovered.length : 0;
+      const mspMetric = msp ? `${online}/${peers.length} 节点在线` : mspError ? '读取失败' : '读取中';
+      const mspTone = msp ? (peers.length === 0 ? 'muted' : online > 0 ? 'ok' : 'warn') : mspError ? 'bad' : 'muted';
+      const cards = [
+        {
+          cat: CATEGORIES.find((cat) => cat.id === 'mspcore'),
+          names: peers.map((peer) => peer.nodeId),
+          metric: mspMetric,
+          tone: mspTone,
+          entriesLabel: '当前节点',
+          hint: msp ? `工具 ${tools} 个 · A2A agent ${agents} 个 · 发现 ${discovered} 个` : null,
+        },
+        {
+          cat: CATEGORIES.find((cat) => cat.id === 'skills'),
+          names: visibleSkills.map((skill) => skill.name),
+          metric: `${skillActive}/${visibleSkills.length} 启用`,
+          tone: visibleSkills.length === 0 ? 'muted' : skillActive > 0 ? 'ok' : 'warn',
+          entriesLabel: '当前技能',
+          hint: '只计 DIVA 自有技能；PENS 能力包在技能页单独分组',
+        },
+        {
+          cat: CATEGORIES.find((cat) => cat.id === 'mcp'),
+          names: (mcpStats?.names ?? []).filter(Boolean),
+          metric: `${mcpActive}/${mcpTotal} 启用`,
+          tone: mcpTotal === 0 ? 'muted' : mcpActive > 0 ? 'ok' : 'warn',
+          entriesLabel: '当前服务',
+          hint: '只计 DIVA 自接 MCP；PENS 能力包在 MCP 页单独分组',
+        },
+        {
+          cat: CATEGORIES.find((cat) => cat.id === 'msp'),
+          names: peers.map((peer) => peer.nodeId),
+          metric: msp ? (pending > 0 ? `${pending} 项待处理` : `${online}/${peers.length} 节点在线`) : (mspError ? '读取失败' : '读取中'),
+          tone: pending > 0 ? 'warn' : mspTone,
+          entriesLabel: '当前节点',
+          hint: msp ? `工具 ${tools} 个 · 信号${msp?.signals?.inbound ? '开' : '关'}` : null,
+        },
+        {
+          cat: CATEGORIES.find((cat) => cat.id === 'pens'),
+          names: ['pens_catalog', 'pens_attach', 'pens_observe', 'pens_act'],
+          metric: pensSnapshot ? (pensOnline ? `${pensAbilityCount} 能力 · ${pensSkillCount} 技能` : '离线') : '读取中',
+          tone: pensSnapshot ? (pensOnline ? (pensAbilityCount > 0 ? 'ok' : 'muted') : 'warn') : 'muted',
+          entriesLabel: '恒定工具',
+          hint: pensSnapshot ? (pensOnline ? '来源：PENS 能力包 · MSP 万能出口' : 'PENS Host 离线') : null,
+        },
+      ];
+      const summary = msp
+        ? `${online}/${peers.length} 个 MSP 节点在线 · ${visibleSkills.length} 个 DIVA 技能 · ${mcpTotal} 个 DIVA MCP 服务`
+        : `${visibleSkills.length} 个 DIVA 技能 · ${mcpTotal} 个 DIVA MCP 服务 · MSP ${mspError ? '读取失败' : '读取中'}`;
       return h('div', { className: 'dcon-inner' },
         h('div', { className: 'dcon-infobox' }, t('overviewNote')),
         h('div', { className: 'dcon-group' },
           '能力与连接器总览',
-          h('small', null, `共 ${grandTotal} 项 · 已启用 ${grandActive} 项`)),
+          h('small', null, summary)),
         h('div', { className: 'dcon-grid' },
-          cards.map(({ cat, names, active, total }) => {
+          cards.map(({ cat, names, metric, tone, entriesLabel, hint }) => {
             const more = names.length > 2 ? ` +${names.length - 2}` : '';
             return h('div', { className: 'dcon-card', key: cat.id },
               h('div', { className: 'dcon-card-head' },
                 h('h4', null, cat.label, h('span', { className: 'dcon-badge info' }, cat.badge)),
-                h(StatusDot, { tone: total === 0 ? 'muted' : active > 0 ? 'ok' : 'warn' }, `${active}/${total} 启用`)),
+                h(StatusDot, { tone }, metric)),
               h('p', null, cat.summary),
+              hint ? h('div', { className: 'dcon-meta' }, hint) : null,
               h('div', { className: 'dcon-kv' },
-                h('span', null, '当前条目'),
+                h('span', null, entriesLabel),
                 h('span', null, names.slice(0, 2).join(' · ') + more || '暂无')),
               h('div', { className: 'dcon-actions' },
                 h('button', {
@@ -424,274 +463,149 @@ window.__ModuleLoader__.load({
                   className: 'dcon-btn dcon-btn2',
                   onClick: () => onGoTab(cat.id),
                 }, `进入${cat.label}`)));
-          }),
-        // 五张卡片在两列里会剩一个空位，把「新建」放成第六格，既不重复入口也不留豁口。
-        h('button', { type: 'button', className: 'dcon-card dcon-card-add', onClick: onOpenAdd },
-          h('span', { className: 'dcon-add-plus' }, '+'),
-          h('span', null, t('addBtn')),
-          h('small', null, 'MSP / PENS 先出预览条目；技能与 MCP 走真实宿主'))));
+          })));
     }
 
-    /* PENS 页：顶部是 CENTER 连接状态，下面分「套件 / 能力」两块。本轮只有占位数据，没有真实接入。 */
-    function PensView() {
-      const centerOff = { tone: 'muted', text: '未连接' };
+    /* PENS 页：对接 /dsh-pens/api/* 展示真实 PENS Host 状态、待审批写动作、Ability 目录与自动发现 Skills。 */
+    function PensView({ snapshot, loading, onRefresh }) {
+      const [busyApproval, setBusyApproval] = useState(null);
+      const [notice, setNotice] = useState(null);
+
+      const decide = async (approvalId, decision) => {
+        setBusyApproval(approvalId);
+        setNotice(null);
+        try {
+          const res = await fetch('/dsh-pens/api/approvals/decide', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ approval_id: approvalId, decision }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            setNotice({ tone: 'bad', text: `审批操作失败：${data?.error?.message || data?.error || res.status}` });
+          } else {
+            setNotice({
+              tone: decision === 'approve' ? 'ok' : 'warn',
+              text: decision === 'approve'
+                ? `已批准并执行 ${data.ability_id}.${data.action}`
+                : `已拒绝 ${data.ability_id}.${data.action}`,
+            });
+          }
+        } catch (err) {
+          setNotice({ tone: 'bad', text: `请求异常：${String(err?.message || err)}` });
+        } finally {
+          setBusyApproval(null);
+          await onRefresh();
+        }
+      };
+
+      const online = Boolean(snapshot?.online);
+      const abilities = snapshot?.abilities ?? [];
+      const skills = snapshot?.skills ?? [];
+      const approvals = snapshot?.approvals ?? [];
+      const skillsByBundle = useMemo(() => {
+        const map = new Map();
+        for (const sk of skills) {
+          const key = sk.bundle_id || 'unknown';
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(sk);
+        }
+        return [...map.entries()];
+      }, [skills]);
+
+      const hostTone = loading && !snapshot ? 'muted' : (online ? 'ok' : 'warn');
+      const hostText = loading && !snapshot ? '检测中' : (online ? '已连接' : '离线');
+
       return h('div', { className: 'dcon-inner' },
         h('div', { className: 'dcon-infobox' },
-          'PENS 有独立客户端，脱离客户端也能用；这一页是占位：PENS-CENTER 还没接入，下面的套件与能力是示例数据，按钮不会写任何东西。'),
+          online
+            ? 'PENS Host 已通过本机 MSP 万能出口连接。Agent 侧只见 4 个恒定工具（pens_catalog / pens_attach / pens_observe / pens_act），高风险写动作在此页确认批准后放行。'
+            : 'PENS Host 当前离线。请在终端运行 npm run pens:start 启动独立 PENS Host，然后点击「刷新连接」（无需重启 DIVA）。'),
+        notice ? h('div', { className: 'dcon-infobox' }, notice.text) : null,
         h('div', { className: 'dcon-card' },
           h('div', { className: 'dcon-card-head' },
-            h('h4', null, 'PENS-CENTER', h('span', { className: 'dcon-badge info' }, '中心服务')),
-            h(StatusDot, { tone: centerOff.tone }, centerOff.text)),
-          h('p', null, '中心服务负责分发套件与能力、汇总连接状态；连上之前，页面只显示本地占位数据。'),
-          h('div', { className: 'dcon-kv' }, h('span', null, '客户端'), h('span', null, '未检测到（非必需）')),
-          h('div', { className: 'dcon-kv' }, h('span', null, '运行方式'), h('span', null, '本地客户端 / 脱离客户端独立运行')),
-          h('div', { className: 'dcon-kv' }, h('span', null, '最近心跳'), h('span', null, '—')),
+            h('h4', null, 'PENS Host', h('span', { className: 'dcon-badge info' }, 'MSP 万能出口')),
+            h(StatusDot, { tone: hostTone }, hostText)),
+          h('p', null, '独立本机宿主，负责 Bundle 扫描、MCP 导入、完整度判定、租约审批与 Skill 自动发现。'),
+          h('div', { className: 'dcon-kv' }, h('span', null, 'MSP 端点'), h('span', null, online && snapshot?.status?.msp_port ? `127.0.0.1:${snapshot.status.msp_port}` : '—')),
+          h('div', { className: 'dcon-kv' }, h('span', null, 'Host 版本'), h('span', null, snapshot?.status?.host_version || '—')),
+          h('div', { className: 'dcon-kv' }, h('span', null, 'PENS_HOME'), h('span', null, snapshot?.status?.pens_home || '—')),
+          h('div', { className: 'dcon-kv' }, h('span', null, '实况摘要'), h('span', null, online ? `Ability ${abilities.length} 项 · 自动发现 Skills ${skills.length} 项 · 待审批 ${approvals.length} 项` : (snapshot?.error || '未连接'))),
           h('div', { className: 'dcon-actions' },
             h('button', {
               type: 'button',
               className: 'dcon-btn dcon-btn2',
-              disabled: true,
-              title: '占位：还没有 PENS-CENTER 的接入实现',
-            }, '检测连接（占位）'))),
+              disabled: loading,
+              onClick: onRefresh,
+            }, loading ? '刷新中…' : '刷新连接'))),
+        approvals.length > 0
+          ? h('div', { className: 'dcon-card' },
+            h('div', { className: 'dcon-card-head' },
+              h('h4', null, '待审批动作', h('span', { className: 'dcon-badge warn' }, '需人工确认')),
+              h('span', { className: 'dcon-count' }, `${approvals.length} 项`)),
+            h('div', { className: 'dcon-pens-list' },
+              approvals.map((item) => h('div', { className: 'dcon-pens-row', key: item.approval_id },
+                h('div', { className: 'dcon-pens-main' },
+                  h('div', { className: 'dcon-pens-name' },
+                    `${item.ability_id} · ${item.action}`,
+                    h('span', { className: 'dcon-tag' }, item.action_class)),
+                  h('div', { className: 'dcon-pens-sub' }, JSON.stringify(item.arguments || {}))),
+                h('div', { className: 'dcon-actions' },
+                  h('button', {
+                    type: 'button',
+                    className: 'dcon-btn',
+                    disabled: busyApproval === item.approval_id,
+                    onClick: () => decide(item.approval_id, 'approve'),
+                  }, '批准执行'),
+                  h('button', {
+                    type: 'button',
+                    className: 'dcon-btn dcon-btn2',
+                    disabled: busyApproval === item.approval_id,
+                    onClick: () => decide(item.approval_id, 'deny'),
+                  }, '拒绝'))))))
+          : null,
         h('div', { className: 'dcon-pens-split' },
           h('div', { className: 'dcon-card' },
             h('div', { className: 'dcon-card-head' },
-              h('h4', null, '套件', h('span', { className: 'dcon-badge info' }, 'bundle')),
-              h('span', { className: 'dcon-count' }, `${PENS_BUNDLES.length} 个`)),
-            h('p', null, '套件把一组能力打包分发；连接后由 CENTER 决定装哪些。'),
-            h('div', { className: 'dcon-pens-list' },
-              PENS_BUNDLES.map((bundle) => h('div', { className: 'dcon-pens-row', key: bundle.id },
-                h('div', { className: 'dcon-pens-main' },
-                  h('div', { className: 'dcon-pens-name' },
-                    bundle.name,
-                    h('span', { className: 'dcon-tag' }, `${bundle.abilities.length} 项能力`)),
-                  h('div', { className: 'dcon-pens-sub' }, bundle.summary)),
-                h(StatusDot, { tone: 'warn' }, '未加载'))))),
+              h('h4', null, '能力目录', h('span', { className: 'dcon-badge info' }, 'Ability')),
+              h('span', { className: 'dcon-count' }, `${abilities.length} 项`)),
+            h('p', null, '经 PENS Host 判定完整度的真实 Ability，Agent 经 pens_attach 获取完整 schema。'),
+            abilities.length === 0
+              ? h('div', { className: 'dcon-pens-sub' }, online ? '当前没有已导入的 Ability。' : 'Host 离线，暂无数据。')
+              : h('div', { className: 'dcon-pens-list' },
+                abilities.map((ab) => {
+                  const ready = ab.complete && ab.status === 'ready';
+                  const tone = ready ? 'ok' : (ab.complete ? 'warn' : 'bad');
+                  const statusLabel = ready ? '就绪' : (ab.complete ? ab.status : '不完整');
+                  return h('div', { className: 'dcon-pens-row', key: ab.id },
+                    h('div', { className: 'dcon-pens-main' },
+                      h('div', { className: 'dcon-pens-name' },
+                        ab.title || ab.id,
+                        h('span', { className: 'dcon-tag' }, ab.source?.type || 'unknown'),
+                        h('span', { className: 'dcon-tag' }, `${ab.action_count ?? 0} actions`)),
+                      h('div', { className: 'dcon-pens-sub' },
+                        ab.complete
+                          ? (ab.description || `bundle: ${ab.provenance?.bundle_id || ab.id}`)
+                          : `缺失：${(ab.missing || []).join('; ')}`)),
+                    h(StatusDot, { tone }, statusLabel));
+                }))),
           h('div', { className: 'dcon-card' },
             h('div', { className: 'dcon-card-head' },
-              h('h4', null, '能力', h('span', { className: 'dcon-badge info' }, 'ability')),
-              h('span', { className: 'dcon-count' }, `${PENS_ABILITIES.length} 项`)),
-            h('p', null, '连接到的能力清单：每项写明来自哪个套件、动作类别与需要的授权。'),
-            h('div', { className: 'dcon-pens-list' },
-              PENS_ABILITIES.map((ability) => h('div', { className: 'dcon-pens-row', key: ability.id },
-                h('div', { className: 'dcon-pens-main' },
-                  h('div', { className: 'dcon-pens-name' },
-                    ability.name,
-                    h('span', { className: 'dcon-tag' }, pensBundleName(ability.bundle))),
-                  h('div', { className: 'dcon-pens-sub' }, `action_class: ${ability.actionClass} · ${ability.access}`)),
-                h(StatusDot, { tone: 'muted' }, '待接入')))))))
-    }
-
-    function CategoryView({ category, items, query, onQueryChange, filter, onFilterChange, onToggle, onInspect, inspectedId, onPing, onOpenAdd }) {
-      const filtered = useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return items.filter((item) => {
-          if (item.category !== category.id) return false;
-          if (filter === 'enabled' && !item.enabled) return false;
-          if (filter === 'disabled' && item.enabled) return false;
-          if (!q) return true;
-          const haystack = [
-            item.name,
-            item.id,
-            item.source,
-            item.transport,
-            item.endpoint,
-            item.description,
-            ...item.capabilities,
-          ].join(' ').toLowerCase();
-          return haystack.includes(q);
-        });
-      }, [items, category.id, query, filter]);
-
-      const categoryItems = items.filter((x) => x.category === category.id);
-      const enabledCount = categoryItems.filter((x) => x.enabled).length;
-
-      return h('div', { className: 'dcon-inner' },
-        h('div', { className: 'dcon-infobox' },
-          h('strong', null, `${category.label}：`),
-          category.summary,
-          ' ',
-          category.boundary),
-        h('div', { className: 'dcon-search' },
-          h('input', {
-            className: 'dcon-input',
-            type: 'text',
-            placeholder: t('searchPlaceholder'),
-            value: query,
-            onChange: (e) => onQueryChange(e.target.value),
-          }),
-          h('div', { className: 'dcon-chips', role: 'group', 'aria-label': '状态筛选' },
-            [['all', `全部 (${categoryItems.length})`], ['enabled', `已启用 (${enabledCount})`], ['disabled', `未启用 (${categoryItems.length - enabledCount})`]].map(([id, label]) =>
-              h('button', {
-                key: id,
-                type: 'button',
-                className: filter === id ? 'dcon-chip on' : 'dcon-chip',
-                onClick: () => onFilterChange(id),
-              }, label))),
-          h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: () => onOpenAdd(category.id) }, '+ 新建预览')),
-        filtered.length === 0
-          ? h('div', { className: 'dcon-empty' }, '当前筛选条件下没有匹配条目；可以清空关键词或点击右上角「新建预览」。')
-          : h('div', { className: 'dcon-list' },
-            filtered.map((item) => {
-              const st = STATUS_TEXT[item.status] ?? STATUS_TEXT.standby;
-              const expanded = inspectedId === item.id;
-              return h('div', { className: 'dcon-item', key: item.id },
-                h('div', { className: 'dcon-item-top' },
-                  h('div', { className: 'dcon-item-main' },
-                    h('div', { className: 'dcon-item-title' },
-                      item.name,
-                      h('span', { className: `dcon-badge ${item.enabled ? 'ok' : ''}`.trim() }, item.enabled ? '已启用' : '未启用'),
-                      h('span', { className: `dcon-badge ${st.cls}`.trim() }, st.text),
-                      item.isPreviewNew ? h('span', { className: 'dcon-badge info' }, '预览新增') : null),
-                    h('div', { className: 'dcon-item-desc' }, item.description),
-                    h('div', { className: 'dcon-meta' },
-                      h('span', null, 'ID: ', h('code', { className: 'dcon-code' }, item.id)),
-                      h('span', null, `传输: ${item.transport}`),
-                      h('span', null, `${category.endpointLabel}: `, h('code', { className: 'dcon-code' }, item.endpoint)),
-                      h('span', null, `作用域: ${item.scope}`)),
-                    item.capabilities.length > 0
-                      ? h('div', { className: 'dcon-meta' },
-                        item.capabilities.map((cap) => h('code', { className: 'dcon-code', key: cap }, cap)))
-                      : null),
-                  h('div', { className: 'dcon-item-actions' },
-                    h('label', { className: 'dcon-switch' },
-                      h('input', {
-                        type: 'checkbox',
-                        checked: Boolean(item.enabled),
-                        onChange: () => onToggle(item.id),
-                      }),
-                      item.enabled ? '启用' : '停用'),
-                    h('button', {
-                      type: 'button',
-                      className: 'dcon-btn dcon-btn2',
-                      onClick: () => onPing(item),
-                    }, '检查连通'),
-                    h('button', {
-                      type: 'button',
-                      className: 'dcon-btn dcon-btn2',
-                      onClick: () => onInspect(expanded ? null : item.id),
-                    }, expanded ? '收起配置' : '查看规格'))),
-                expanded
-                  ? h('div', { className: 'dcon-scroll' },
-                    h('pre', null, JSON.stringify({
-                      id: item.id,
-                      category: item.category,
-                      source: item.source,
-                      transport: item.transport,
-                      endpoint: item.endpoint,
-                      scope: item.scope,
-                      enabled: item.enabled,
-                      status: item.status,
-                      capabilities: item.capabilities,
-                      note: '纯页面预览快照，二期接入宿主后将显示真实运行态与配置文件路径。',
-                    }, null, 2)))
-                  : null);
-            })));
-    }
-
-    function AddPreviewModal({ defaultCategory, onClose, onCreate }) {
-      const [category, setCategory] = useState(defaultCategory || 'mcp');
-      const [name, setName] = useState('');
-      const [transport, setTransport] = useState('stdio');
-      const [endpoint, setEndpoint] = useState('');
-      const [description, setDescription] = useState('');
-      const [err, setErr] = useState('');
-
-      const submit = (e) => {
-        e.preventDefault();
-        if (!name.trim()) {
-          setErr('请填写连接器或能力名称。');
-          return;
-        }
-        onCreate({
-          id: `preview-${category}-${Date.now()}`,
-          category,
-          name: name.trim(),
-          source: '纯页面预览',
-          transport: transport.trim() || 'custom',
-          endpoint: endpoint.trim() || 'pending://not-configured',
-          scope: '会话内预览',
-          status: 'standby',
-          enabled: true,
-          capabilities: ['preview'],
-          description: description.trim() || '当前为纯页面原型中新增的演示条目，刷新后恢复默认示例。',
-          isPreviewNew: true,
-        });
-      };
-
-      return h('div', {
-        className: 'dcon-modal-backdrop',
-        onClick: (e) => { if (e.target === e.currentTarget) onClose(); },
-      },
-      h('form', { className: 'dcon-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('addBtn'), onSubmit: submit },
-        h('h3', null, t('addBtn')),
-        h('div', { className: 'dcon-warnbox' }, '仅用于预览列表交互，不会写入真实配置文件。'),
-        h('label', { className: 'dcon-field' },
-          h('span', null, '所属分类'),
-          h('select', { className: 'dcon-select', value: category, onChange: (e) => setCategory(e.target.value) },
-            CATEGORIES.filter((c) => c.id !== 'builtin').map((c) => h('option', { key: c.id, value: c.id }, `${c.label} (${c.badge})`)))),
-        h('label', { className: 'dcon-field' },
-          h('span', null, '名称'),
-          h('input', { className: 'dcon-input', value: name, onChange: (e) => setName(e.target.value), placeholder: '例如：Notion MCP / 本机 PENS 窗口' })),
-        h('label', { className: 'dcon-field' },
-          h('span', null, '传输方式 / 类型'),
-          h('input', { className: 'dcon-input', value: transport, onChange: (e) => setTransport(e.target.value), placeholder: 'stdio / streamable-http / msp-http / pens-bus' })),
-        h('label', { className: 'dcon-field' },
-          h('span', null, '命令 / 地址 / 路径'),
-          h('input', { className: 'dcon-input', value: endpoint, onChange: (e) => setEndpoint(e.target.value), placeholder: '例如：http://127.0.0.1:8080/mcp' })),
-        h('label', { className: 'dcon-field' },
-          h('span', null, '说明'),
-          h('textarea', { className: 'dcon-textarea', value: description, onChange: (e) => setDescription(e.target.value), placeholder: '简述用途或权限边界' })),
-        err ? h('div', { className: 'dcon-badge bad' }, err) : null,
-        h('div', { className: 'dcon-actions' },
-          h('button', { type: 'submit', className: 'dcon-btn' }, '添加到预览列表'),
-          h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: onClose }, '取消'))));
-    }
-
-    function GoogleSettings({ data, action, running, error }) {
-      const button = (label, path, disabled = false) => h('button', {
-        type: 'button', className: 'dcon-btn dcon-btn2', disabled: disabled || running,
-        onClick: () => action(path),
-      }, label);
-      const format = (value, zone) => new Intl.DateTimeFormat(undefined, {
-        timeZone: zone, dateStyle: 'short', timeStyle: 'short',
-      }).format(value);
-      const cards = [['gmail', 'Gmail'], ['calendar', 'Google Calendar']];
-      return h('div', { className: 'dcon-inner' },
-        error || data?.authError ? h('p', { role: 'alert' }, error || data.authError) : null,
-        data === null ? button('重试读取配置', 'status') : null,
-        h('div', { className: 'dcon-card' },
-          h('h4', null, 'Google 账号'),
-          h('p', null, data ? data.account ?? '尚未连接' : '正在读取连接状态'),
-          data?.pending ? h('p', { role: 'status' }, '请在系统浏览器中完成授权') : null,
-          data && !data.configured ? h('p', null, '当前安装缺少 Google OAuth 桌面客户端配置') : null,
-          h('div', { className: 'dcon-actions' },
-            data?.pending
-              ? button('取消授权', 'cancel')
-              : button(data?.account ? '重新授权 Google' : '连接并授权 Google', 'connect', !data?.configured),
-            data?.account ? button('断开 Google 账号（同时断开邮件和日历）', 'disconnect') : null)),
-        h('div', { className: 'dcon-grid' }, cards.map(([id, title]) => {
-          const item = data?.[id];
-          const enabled = Boolean(item?.granted && item.enabled);
-          const availability = item?.availability;
-          return h('section', { key: id, className: 'dcon-card' },
-            h('h4', null, title),
-            h('p', null, id === 'gmail' ? '只读查收邮件；筛选与轮询在 Superagent 来源，偏好可在「个人助手 → 邮件筛选」里写' : '只读查询主日历忙闲'),
-            item ? h('p', null, item.granted ? (item.enabled ? '已启用' : '已暂停') : '未授权') : null,
-            item?.error ? h('p', { role: 'alert' }, item.error) : null,
-            item?.lastSuccess != null ? h('p', null, '上次成功 ' + format(item.lastSuccess, availability?.zone)) : null,
-            item?.added != null ? h('p', null, '上次同步新增 ' + item.added + ' 封') : null,
-            availability ? h('div', null,
-              h('p', null, '查询日期 ' + format(availability.start, availability.zone) + '（' + availability.zone + '）'),
-              availability.busy.length === 0
-                ? h('p', null, '这一天没有忙碌时段')
-                : h('ul', null, availability.busy.map((block, index) =>
-                  h('li', { key: index }, format(block.start, availability.zone) + ' – ' + format(block.end, availability.zone))))) : null,
-            h('div', { className: 'dcon-actions' },
-              item?.granted ? button(item.enabled ? '暂停' : '启用', id + '/enabled?value=' + !item.enabled) : null,
-              button(id === 'gmail' ? '立即同步' : '检查今日忙闲',
-                id === 'gmail' ? 'gmail/sync' : 'calendar/check', !enabled || item?.running)));
-        })));
+              h('h4', null, '自动发现技能', h('span', { className: 'dcon-badge info' }, 'msp/skills')),
+              h('span', { className: 'dcon-count' }, `${skills.length} 项`)),
+            h('p', null, '来自 PENS 包目录的纯 SKILL 与附带技能，随包自动发现并按需读取。'),
+            skillsByBundle.length === 0
+              ? h('div', { className: 'dcon-pens-sub' }, online ? '当前没有自动发现的 Skills。' : 'Host 离线，暂无数据。')
+              : h('div', { className: 'dcon-pens-list' },
+                skillsByBundle.map(([bundleId, list]) => h('div', { className: 'dcon-pens-row', key: bundleId },
+                  h('div', { className: 'dcon-pens-main' },
+                    h('div', { className: 'dcon-pens-name' },
+                      bundleId,
+                      h('span', { className: 'dcon-tag' }, `${list.length} 个技能`)),
+                    h('div', { className: 'dcon-pens-sub' },
+                      list.slice(0, 6).map((s) => s.name).join(' · ') + (list.length > 6 ? ` +${list.length - 6}` : ''))),
+                  h(StatusDot, { tone: 'ok' }, '已发现')))))));
     }
 
     const SOURCE_LABELS = {
@@ -702,9 +616,11 @@ window.__ModuleLoader__.load({
       custom: '自定义目录',
       bundled: '内置技能',
       runtime: '插件注册',
+      pens: PENS_SOURCE_LABEL,
     };
 
     function sourceLabel(item) {
+      if (isEvolvedSkill(item)) return '自主进化（continual-harness）';
       return SOURCE_LABELS[item.source] ?? item.source ?? '未知来源';
     }
 
@@ -722,7 +638,7 @@ window.__ModuleLoader__.load({
         h('span', { className: 'dcon-badge ' + (item.userInvocable ? 'ok' : '') },
           t('surfaceUser') + (item.userInvocable ? ' 开' : ' 关')),
         h('span', { className: 'dcon-badge info' }, kindLabel(item.kind)),
-        h('span', { className: 'dcon-badge' }, sourceLabel(item)));
+        h('span', { className: 'dcon-badge' + (isEvolvedSkill(item) ? ' info' : '') }, sourceLabel(item)));
       const main = h('div', { className: 'dcon-item-main' },
         badges,
         h('div', { className: 'dcon-item-desc' }, item.description || '（无描述）'),
@@ -771,6 +687,19 @@ window.__ModuleLoader__.load({
         editor);
     }
 
+    /** PENS 能力包经 msp/skills 自动发现的只读技能行：只展示，不参与编辑/复制。 */
+    function PensSkillRow({ item }) {
+      return h('div', { className: 'dcon-item' },
+        h('div', { className: 'dcon-item-main' },
+          h('div', { className: 'dcon-item-title' },
+            item.name,
+            h('span', { className: 'dcon-badge info' }, PENS_SOURCE_LABEL),
+            h('span', { className: 'dcon-badge' }, '只读')),
+          h('div', { className: 'dcon-item-desc' }, item.description || '（无描述）'),
+          h('div', { className: 'dcon-meta' },
+            h('span', null, '来源：PENS Host · msp/skills 自动发现'))));
+    }
+
     /** 技能页：真实清单 + 分组 + 搜索 + 启停/编辑/删除/复制。 */
     function SkillsView({
       state, error, busy, query, onQueryChange, filter, onFilterChange,
@@ -784,13 +713,17 @@ window.__ModuleLoader__.load({
           error ? h('p', { className: 'dcon-warnbox', role: 'alert' }, error) : h('div', { className: 'dcon-empty' }, t('skillsLoading')));
       }
       const keyword = query.trim().toLowerCase();
-      const matches = state.skills.filter((item) => {
+      const divaSkills = state.skills.filter((item) => !isPensSkill(item));
+      const pensSkills = state.skills.filter((item) => isPensSkill(item));
+      const matchesFilter = (item) => {
         if (filter === 'enabled' && !item.modelInvocable) return false;
         if (filter === 'disabled' && item.modelInvocable) return false;
         if (keyword === '') return true;
         return [item.name, item.description, item.source, item.path, item.provider]
           .some((value) => String(value ?? '').toLowerCase().includes(keyword));
-      });
+      };
+      const matches = divaSkills.filter(matchesFilter);
+      const pensMatches = pensSkills.filter(matchesFilter);
       const group = (label, list) => list.length === 0 ? null : h('div', null,
         h('div', { className: 'dcon-group' }, label, h('small', null, `${list.length} 项`)),
         h('div', { className: 'dcon-list' }, list.map((item) => h(SkillRow, {
@@ -815,12 +748,18 @@ window.__ModuleLoader__.load({
           onCopy,
         }))));
       const mine = matches.filter((item) => item.editable);
-      const others = matches.filter((item) => !item.editable);
-      const visible = showSystem ? matches : mine;
+      const evolved = matches.filter((item) => !item.editable && isEvolvedSkill(item));
+      const others = matches.filter((item) => !item.editable && !isEvolvedSkill(item));
+      const allEvolved = divaSkills.filter((item) => !item.editable && isEvolvedSkill(item));
+      const allOthers = divaSkills.filter((item) => !item.editable && !isEvolvedSkill(item));
+      const visible = showSystem ? matches : [...mine, ...evolved];
+      const pensGroup = pensMatches.length === 0 ? null : h('div', null,
+        h('div', { className: 'dcon-group' }, `${PENS_SOURCE_LABEL}（只读）`, h('small', null, `${pensMatches.length} 项 · 来源：PENS Host`)),
+        h('div', { className: 'dcon-list' }, pensMatches.map((item) => h(PensSkillRow, { key: item.name, item }))));
       return h('div', { className: 'dcon-inner' },
         error ? h('p', { className: 'dcon-warnbox', role: 'alert' }, error) : null,
         h('div', { className: 'dcon-infobox' },
-          `共 ${state.skills.length} 项技能；可改 ${state.skills.filter((item) => item.editable).length} 项。清单来自宿主技能注册表（${state.registry ? '已连接' : '未连接，只显示磁盘扫描'}）。`,
+          `共 ${divaSkills.length} 项 DIVA 技能；可改 ${divaSkills.filter((item) => item.editable).length} 项；自主进化 ${allEvolved.length} 项。${pensSkills.length > 0 ? `PENS 能力包另有 ${pensSkills.length} 项（只读，来源：PENS Host），列在下方。` : ''}清单来自宿主技能注册表（${state.registry ? '已连接' : '未连接，只显示磁盘扫描'}）。`,
           state.root ? h('div', null, t('pathLabel') + '：', h('code', { className: 'dcon-code dcon-path' }, state.root)) : null,
           state.complete === false ? h('div', null, t('registryIncomplete')) : null),
         h('div', { className: 'dcon-search' },
@@ -839,13 +778,15 @@ window.__ModuleLoader__.load({
             className: showSystem ? 'dcon-btn' : 'dcon-btn dcon-btn2',
             'aria-pressed': showSystem,
             onClick: () => setShowSystem(!showSystem),
-          }, `${showSystem ? t('systemSkillsHide') : t('systemSkillsShow')}（${state.skills.filter((item) => !item.editable).length}）`),
+          }, `${showSystem ? t('systemSkillsHide') : t('systemSkillsShow')}（${allOthers.length}）`),
           h('button', { type: 'button', className: 'dcon-btn dcon-btn2', disabled: Boolean(busy), onClick: onRefresh }, t('refreshBtn')),
           h('button', { type: 'button', className: 'dcon-btn', onClick: onCreate }, `+ ${t('newSkillBtn')}`)),
         group(t('mineGroup'), mine),
+        group(t('evolvedGroup'), evolved),
+        pensGroup,
         showSystem ? group(t('otherGroup'), others) : null,
-        visible.length === 0
-          ? h('div', { className: 'dcon-empty' }, matches.length === 0 ? t('skillsEmpty') : t('systemSkillsNone'))
+        visible.length === 0 && pensMatches.length === 0
+          ? h('div', { className: 'dcon-empty' }, matches.length === 0 ? t('skillsEmpty') : t('skillsDefaultEmpty'))
           : null);
     }
 
@@ -1126,7 +1067,7 @@ window.__ModuleLoader__.load({
             h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: onClose }, '取消'))))
     }
 
-    function McpPage({ onStats }) {
+    function McpPage({ onStats, pensSnapshot }) {
       const [data, setData] = useState(null)
       const [error, setError] = useState('')
       const [busy, setBusy] = useState(null)
@@ -1195,13 +1136,20 @@ window.__ModuleLoader__.load({
         return result
       }
 
+      const needle = search.trim().toLowerCase()
       const visible = rows.filter((row) => {
         if (level !== 'all' && row.level !== level) return false
-        if (search.trim() === '') return true
-        const needle = search.trim().toLowerCase()
+        if (needle === '') return true
         return row.serverName.toLowerCase().includes(needle)
           || String(row.command ?? '').toLowerCase().includes(needle)
           || String(row.url ?? '').toLowerCase().includes(needle)
+      })
+      const pensMcp = (Array.isArray(pensSnapshot?.abilities) ? pensSnapshot.abilities : [])
+        .filter((ability) => ability?.source?.type === 'mcp')
+      const visiblePensMcp = pensMcp.filter((ability) => {
+        if (needle === '') return true
+        return [ability.title, ability.id, ability.description, ability.source?.server, ability.provenance?.bundle_id]
+          .some((value) => String(value ?? '').toLowerCase().includes(needle))
       })
       const groups = [
         { key: 'project', label: MCP_LEVEL_LABEL.project },
@@ -1244,22 +1192,54 @@ window.__ModuleLoader__.load({
             h('button', { type: 'button', className: 'dcon-btn dcon-btn3', onClick: () => setConfirm({ kind: 'remove', row }) }, '删除')))
       }
 
-      const groupBlock = (group) => h('div', { key: group.key, className: 'dcon-group' },
-        h('div', { className: 'dcon-group-head', onClick: () => toggleCollapse(group.key), role: 'button', tabIndex: 0 },
+      const groupBlock = (group) => h('div', { key: group.key, className: 'dcon-mcp-group' },
+        h('div', { className: 'dcon-mcp-group-head', onClick: () => toggleCollapse(group.key), role: 'button', tabIndex: 0 },
           h('span', null, collapsed.includes(group.key) ? '▸' : '▾'),
           h('span', null, group.label),
           h('span', { className: 'dcon-badge info' }, `${group.rows.length}`),
           h('span', { className: 'dcon-hint' }, group.rows.length === 1 ? '1 台' : `${group.rows.length} 台`)),
         collapsed.includes(group.key) ? null : group.rows.map(serverRow))
 
+      const pensAbilityRow = (ability) => {
+        const ready = Boolean(ability?.complete) && ability?.status === 'ready'
+        const status = ready
+          ? { tone: 'ok', text: '就绪' }
+          : ability?.complete ? { tone: 'warn', text: ability?.status || '未就绪' } : { tone: 'bad', text: '不完整' }
+        const bundle = ability?.provenance?.bundle_id || ability?.source?.server || ability?.id || '—'
+        const meta = [
+          '来源：PENS Host',
+          'MCP',
+          `${ability?.action_count ?? 0} 个动作`,
+          `来源包：${bundle}`,
+        ]
+        return h('div', { key: `pens-${ability.id}`, className: 'dcon-mcp-row' },
+          h('span', { className: 'dcon-led ' + status.tone, title: status.text }),
+          h('div', { className: 'dcon-mcp-main' },
+            h('div', { className: 'dcon-mcp-name' },
+              ability?.title || ability?.id,
+              h('span', { className: 'dcon-badge info' }, PENS_SOURCE_LABEL),
+              h('span', { className: 'dcon-badge ' + status.tone }, status.text)),
+            h('div', { className: 'dcon-mcp-meta' }, meta.map((item, index) => h('span', { key: String(index) }, item))),
+            ability?.description ? h('div', { className: 'dcon-hint' }, ability.description) : null))
+      }
+
+      const pensGroup = visiblePensMcp.length === 0 ? null : h('div', { key: 'pens-package', className: 'dcon-mcp-group' },
+        h('div', { className: 'dcon-mcp-group-head', onClick: () => toggleCollapse('pens-package'), role: 'button', tabIndex: 0 },
+          h('span', null, collapsed.includes('pens-package') ? '▸' : '▾'),
+          h('span', null, `${PENS_SOURCE_LABEL}（只读）`),
+          h('span', { className: 'dcon-badge info' }, `${visiblePensMcp.length}`),
+          h('span', { className: 'dcon-hint' }, '来源：PENS Host')),
+        collapsed.includes('pens-package') ? null : h('div', null, visiblePensMcp.map(pensAbilityRow)))
+
       return h('div', { className: 'dcon-inner dcon-mcp' },
         h('div', { className: 'dcon-mcp-head' },
           h('div', null,
             h('h4', { style: { margin: 0 } }, 'MCP'),
             h('div', { className: 'dcon-mcp-stats' },
-              h('span', null, '服务器 ', h('b', null, `${enabledCount}/${rows.length}`), ' 已启用'),
-              h('span', null, '工具 ', h('b', null, `${toolCount}/${knownCount}`), ' 对模型可见'),
-              h('span', null, `补丁：${data?.paths?.project ? '应用级 + 全局' : '—'}`))),
+              h('span', null, 'DIVA 服务器 ', h('b', null, `${enabledCount}/${rows.length}`), ' 已启用'),
+              h('span', null, 'DIVA 工具 ', h('b', null, `${toolCount}/${knownCount}`), ' 对模型可见'),
+              h('span', null, `补丁：${data?.paths?.project ? '应用级 + 全局' : '—'}`)),
+            h('p', { className: 'dcon-hint' }, '这里的状态统计只算 DIVA 自己接入的 MCP 服务器；PENS 能力包导入的 MCP Ability 单列在下方（只读）并标注来源，MSP 节点映射的外部能力在「MSP核心」。')),
           h('div', { className: 'dcon-mcp-actions' },
             h('button', { type: 'button', className: 'dcon-btn', onClick: () => setForm({ mode: 'add' }), disabled: busy !== null }, '新增'),
             h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: () => setImportOpen(true), disabled: busy !== null }, '导入'),
@@ -1287,10 +1267,11 @@ window.__ModuleLoader__.load({
         data === null
           ? h('div', { className: 'dcon-warnbox', role: 'alert' }, error ? `读取 MCP 清单失败：${error}` : '正在读取 MCP 清单…')
           : rows.length === 0
-            ? h('div', { className: 'dcon-empty' }, '这两张补丁里还没有 MCP 服务器。点「新增」或「导入」写进去；保存后条目默认是停用态，确认无误再打开。')
+            ? h('div', { className: 'dcon-empty' }, 'DIVA 的 MCP 补丁里还没有服务器。点「新增」或「导入」写进去；保存后条目默认是停用态，确认无误再打开。')
             : groups.length === 0
-              ? h('div', { className: 'dcon-empty' }, '没有匹配的服务器。')
+              ? h('div', { className: 'dcon-empty' }, 'DIVA 的 MCP 补丁里没有匹配的服务器。')
               : groups.map(groupBlock),
+        pensGroup,
         toast ? h('div', { className: 'dcon-toast', role: 'status' }, toast) : null,
         form ? h(McpFormModal, {
           key: form.mode === 'edit' ? 'edit:' + form.row.id : 'add',
@@ -1357,54 +1338,521 @@ window.__ModuleLoader__.load({
               h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: () => setConfirm(null) }, '取消')))) : null)
     }
 
-    function ConnectorsPanel() {
+    // ===== MSP：核心（接入映射 + 当前状态）与网络控制台（原独立 MSP 页）=====
+    const MSP_DELIVER_OPTIONS = [
+      { value: 'context', label: '静默（不唤醒）' },
+      { value: 'step', label: '插下一段（唤醒）' },
+      { value: 'turn', label: '开新回合（唤醒）' },
+    ];
+    const MSP_NOTIFY_ITEMS = [
+      { key: 'approval', label: '有操作等我确认', hint: '' },
+      { key: 'question', label: '模型在问我问题', hint: '' },
+      { key: 'turnEnd', label: '任务完成', hint: '仅长任务（≥20s）' },
+    ];
+    const mspDeliverLabel = (value) => MSP_DELIVER_OPTIONS.find((item) => item.value === value)?.label ?? '静默（不唤醒）';
+
+    function MspErrorCard({ error, onReload }) {
+      return h('div', { className: 'dcon-card' },
+        h('div', { className: 'dcon-warnbox', role: 'alert' },
+          h('strong', null, '读取 MSP 状态失败'),
+          h('div', null, error),
+          h('div', null, '如果 dsh-msp 宿主插件没有加载，或宿主还没重启，这里就读不到 /msp/state。')),
+        h('div', { className: 'dcon-actions' },
+          h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: onReload }, '重试')));
+    }
+
+    function MspGraph({ graph, selfId }) {
+      const W = 660;
+      const H = 330;
+      const cx = W / 2;
+      const cy = H / 2 - 6;
+      const R = 118;
+      const nodes = Array.isArray(graph?.nodes) ? graph.nodes : [];
+      const edges = Array.isArray(graph?.edges) ? graph.edges : [];
+      const self = nodes.find((node) => node.role === 'self') ?? { id: selfId ?? 'dsh-msp', tools: [] };
+      const others = nodes.filter((node) => node.role !== 'self');
+      const positions = new Map([[self.id, { x: cx, y: cy }]]);
+      const count = Math.max(others.length, 1);
+      others.forEach((node, index) => {
+        const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
+        positions.set(node.id, { x: cx + Math.cos(angle) * R, y: cy + Math.sin(angle) * R });
+      });
+      const totalTools = others.reduce((sum, node) => sum + (Array.isArray(node.tools) ? node.tools.length : 0), 0);
+      const edgeKinds = [
+        { kind: 'observed', label: '实测（我们的连接）' },
+        { kind: 'reported', label: '对端自报' },
+        { kind: 'inferred', label: '推断' },
+      ];
+      const edgeSvg = ['inferred', 'reported', 'observed'].flatMap((kind) =>
+        edges.filter((edge) => edge.kind === kind).map((edge, index) => {
+          const from = positions.get(edge.from);
+          const to = positions.get(edge.to);
+          if (!from || !to) return null;
+          const label = edgeKinds.find((item) => item.kind === kind)?.label ?? '';
+          return h('line', {
+            key: `edge-${kind}-${index}`,
+            className: 'dcon-msp-edge ' + kind,
+            x1: from.x, y1: from.y, x2: to.x, y2: to.y,
+          }, h('title', null, `${edge.from} ↔ ${edge.to}\n${edge.evidence ?? label}`));
+        }));
+      const nodeSvg = others.map((node) => {
+        const pos = positions.get(node.id);
+        const tools = Array.isArray(node.tools) ? node.tools.length : 0;
+        const isAgent = node.agent === true;
+        const radius = 9 + Math.min(tools, 8) * 1.5;
+        const nodeClass = ['dcon-msp-node', node.connected ? 'online' : 'offline', isAgent ? 'a2a' : ''].filter(Boolean).join(' ');
+        const labelClass = 'dcon-msp-graph-node-label'
+          + (isAgent ? ' dcon-msp-graph-node-a2a-label' : '')
+          + (node.connected ? '' : ' offline');
+        return h('g', { key: 'node-' + node.id },
+          h('circle', { className: nodeClass, cx: pos.x, cy: pos.y, r: radius }),
+          h('text', { className: 'dcon-msp-graph-node-count', x: pos.x, y: pos.y + 3.5, textAnchor: 'middle' }, String(tools)),
+          isAgent ? h('text', { className: 'dcon-msp-graph-a2a', x: pos.x, y: pos.y - radius - 6, textAnchor: 'middle' }, 'A2A') : null,
+          h('text', { className: labelClass, x: pos.x, y: pos.y + radius + 13, textAnchor: 'middle' }, node.id));
+      });
+      const legendSvg = edgeKinds.map((entry, index) => {
+        const y = H - 16 - (2 - index) * 15;
+        return h('g', { key: 'legend-' + entry.kind },
+          h('line', { className: 'dcon-msp-edge ' + entry.kind, x1: 8, y1: y, x2: 30, y2: y }),
+          h('text', { className: 'dcon-msp-graph-legend', x: 36, y: y + 3.5 }, entry.label));
+      });
+      return h('svg', {
+        className: 'dcon-msp-graph', viewBox: `0 0 ${W} ${H}`, role: 'img',
+        'aria-label': 'MSP 节点与工具关系图',
+      },
+        edgeSvg,
+        h('circle', { key: 'self-halo', className: 'dcon-msp-graph-self-halo', cx, cy, r: 27 }),
+        h('circle', { key: 'self', className: 'dcon-msp-graph-self', cx, cy, r: 17 }),
+        h('text', { key: 'self-dsh', className: 'dcon-msp-graph-self-text', x: cx, y: cy + 4, textAnchor: 'middle' }, 'DSH'),
+        h('text', { key: 'self-id', className: 'dcon-msp-graph-self-label', x: cx, y: cy + 42, textAnchor: 'middle' }, self.id),
+        nodeSvg,
+        h('text', { key: 'caption', className: 'dcon-msp-graph-caption', x: 8, y: 16 },
+          `${others.filter((node) => node.connected).length}/${others.length} 节点在线 · ${totalTools} 个工具 · 边 实测${graph?.stats?.observed ?? 0} / 自报${graph?.stats?.reported ?? 0} / 推断${graph?.stats?.inferred ?? 0}`),
+        legendSvg);
+    }
+
+    function MspCoreNodeCard({ peer }) {
+      const tools = Array.isArray(peer.tools) ? peer.tools : [];
+      const a2a = Array.isArray(peer.a2aSkills) ? peer.a2aSkills : [];
+      return h('div', { className: 'dcon-item' },
+        h('div', { className: 'dcon-item-main' },
+          h('div', { className: 'dcon-item-title' },
+            peer.nodeId,
+            h(StatusDot, { tone: peer.connected ? 'ok' : 'warn' }, peer.connected ? '在线' : '离线'),
+            peer.agent ? h('span', { className: 'dcon-badge info' }, `A2A ×${a2a.length}`) : null),
+          h('div', { className: 'dcon-meta' },
+            h('span', null, '端点 ', h('code', { className: 'dcon-code' }, mspEndpointText(peer.endpoint))),
+            h('span', null, `工具 ${tools.length}`)),
+          tools.length === 0 && a2a.length === 0
+            ? h('div', { className: 'dcon-hint' }, '这个节点没有宣告工具或技能')
+            : null,
+          tools.length > 0 ? h('div', { className: 'dcon-msp-tool-list' },
+            tools.map((tool) => h('div', { key: tool.dshName, className: 'dcon-tool-row' },
+              h('div', { className: 'dcon-tool-main' },
+                h('div', { className: 'dcon-tool-name' },
+                  tool.dshName,
+                  tool.mspName ? h('span', { className: 'dcon-tag' }, tool.mspName) : null),
+                tool.description ? h('p', { className: 'dcon-tool-desc' }, tool.description) : null)))) : null,
+          a2a.length > 0 ? h('div', { className: 'dcon-meta' },
+            h('span', null, 'A2A'),
+            a2a.map((skill) => h('span', { key: skill, className: 'dcon-badge info' }, 'a2a:' + skill))) : null));
+    }
+
+    function MspCoreView({ state, error, onReload }) {
+      if (state === null) {
+        return h('div', { className: 'dcon-inner' },
+          error
+            ? h(MspErrorCard, { error, onReload })
+            : h('div', { className: 'dcon-empty' }, '正在读取 MSP 状态…'));
+      }
+      const peers = mspPeersOf(state);
+      const discovered = Array.isArray(state.discovered) ? state.discovered : [];
+      const agents = mspAgentsOf(state);
+      const pending = Array.isArray(state.pendingInputs) ? state.pendingInputs : [];
+      const online = peers.filter((peer) => peer.connected).length;
+      const totalTools = mspToolCountOf(state);
+      const totalA2a = peers.reduce((sum, peer) => sum + (Array.isArray(peer.a2aSkills) ? peer.a2aSkills.length : 0), 0);
+      const liveIds = new Set(peers.map((peer) => peer.nodeId));
+      const discoveredOnly = discovered.filter((item) => !liveIds.has(item.nodeId));
+      const signals = state.signals ?? {};
+      const longTasks = state.longTasks ?? {};
+      const calls = Array.isArray(state.calls) ? state.calls : [];
+      const registrationErrors = Array.isArray(state.registrationErrors) ? state.registrationErrors : [];
+      const policy = state.policy ?? {};
+      const include = Array.isArray(policy.include) ? policy.include : [];
+      const exclude = Array.isArray(policy.exclude) ? policy.exclude : [];
+      const policyParts = [];
+      if (include.length > 0) policyParts.push('仅允许 ' + include.join('、'));
+      if (exclude.length > 0) policyParts.push('排除 ' + exclude.join('、'));
+      const policyText = (policyParts.length > 0 ? policyParts.join('；') : '全部允许')
+        + (policy.maxPeers !== undefined ? ` · 最多 ${policy.maxPeers} 个节点` : '');
+      const ruleCount = Array.isArray(state.signalConfig?.rules) ? state.signalConfig.rules.length : (signals.rules ?? 0);
+      const signalText = `${signals.inbound ? '开' : '关'} · ${ruleCount} 条规则 · 收 ${signals.received ?? 0} / 投 ${signals.injected ?? 0} / 丢 ${signals.dropped ?? 0}`;
+      const longTaskText = `${longTasks.waiting ?? 0} 等待 / ${longTasks.watching ?? 0} 监听`;
+      const lastCall = calls.length > 0 ? calls[calls.length - 1] : null;
+      const callsText = calls.length === 0 ? '暂无调用' : `${calls.length} 次` + (lastCall ? `；最近 ${lastCall.dshName} ${lastCall.ok ? '成功' : '失败'}` : '');
+      const notify = state.notify ?? {};
+      const overallTone = error ? 'bad' : peers.length === 0 ? (discovered.length > 0 ? 'warn' : 'muted') : online === peers.length ? 'ok' : 'warn';
+      const overallText = error ? '刷新失败'
+        : peers.length === 0 ? (discovered.length > 0 ? '有发现，未连接' : '未接入节点')
+        : online === peers.length ? '全部在线' : '部分离线';
+      return h('div', { className: 'dcon-inner' },
+        error ? h('div', { className: 'dcon-warnbox', role: 'alert' }, `MSP 状态刷新失败：${error}`) : null,
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' },
+            h('h4', null, 'MSP 接入了什么', h('span', { className: 'dcon-badge info' }, '接入与映射')),
+            h('div', { className: 'dcon-item-actions' },
+              h(StatusDot, { tone: online > 0 ? 'ok' : 'muted' }, `${online}/${peers.length} 节点在线`),
+              h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: onReload }, '刷新'))),
+          h('p', null, 'MSP 节点宣告的工具与 A2A 技能，会被 dsh-msp 投影成本机可调用的外部能力；下面列出当前节点及其映射。'),
+          h('div', { className: 'dcon-meta' },
+            h('span', null, `工具 ${totalTools} 个`),
+            h('span', null, `A2A 技能 ${totalA2a} 个`),
+            h('span', null, `A2A agent ${agents.length} 个`),
+            h('span', null, `发现 ${discovered.length} 个声明`)),
+          peers.length === 0
+            ? h('div', { className: 'dcon-empty' }, discovered.length > 0
+              ? `发现目录里有 ${discovered.length} 个节点声明，但当前没有已连接的节点。`
+              : 'MSP 当前没有接入任何节点。节点连上后，它们宣告的工具与 A2A 技能会出现在这里。')
+            : h('div', { className: 'dcon-list' }, peers.map((peer) => h(MspCoreNodeCard, {
+              key: peer.key ?? peer.nodeId, peer,
+            }))),
+          agents.length > 0 ? h('div', null,
+            h('div', { className: 'dcon-meta' },
+              h('span', null, '可委托的 A2A agent'),
+              h('span', null, `${agents.length} 个`)),
+            h('div', { className: 'dcon-list' }, agents.map((agent) => h('div', {
+              key: (agent.source ?? 'a2a') + ':' + (agent.nodeId ?? agent.key), className: 'dcon-item',
+            },
+              h('div', { className: 'dcon-item-main' },
+                h('div', { className: 'dcon-item-title' },
+                  agent.nodeId ?? agent.key,
+                  h('span', { className: 'dcon-badge info' }, agent.source === 'http' ? '外部 A2A' : 'MSP A2A'),
+                  h(StatusDot, { tone: agent.connected ? 'ok' : 'warn' }, agent.connected ? '可用' : '不可用')),
+                Array.isArray(agent.skills) && agent.skills.length > 0
+                  ? h('div', { className: 'dcon-meta' }, agent.skills.map((skill) => h('span', {
+                    key: skill.id ?? skill.name, className: 'dcon-badge',
+                  }, skill.name || skill.id || '技能')))
+                  : h('div', { className: 'dcon-hint' }, '这个 agent 当前没有可委托的技能'),
+                agent.error ? h('div', { className: 'dcon-hint' }, `上次错误：${agent.error}`) : null))))) : null,
+          discoveredOnly.length > 0 ? h('div', { className: 'dcon-meta' },
+            h('span', null, '发现目录（未连接）'),
+            discoveredOnly.map((item) => h('span', { key: item.nodeId, className: 'dcon-tag' }, item.nodeId))) : null),
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' },
+            h('h4', null, 'MSP 当前状态', h('span', { className: 'dcon-badge info' }, '状态')),
+            h(StatusDot, { tone: overallTone }, overallText)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '本机节点'), h('code', { className: 'dcon-code' }, state.selfId ?? '—')),
+          h('div', { className: 'dcon-kv' }, h('span', null, '发现目录'), h('code', { className: 'dcon-code' }, state.nodesDir ?? '—')),
+          h('div', { className: 'dcon-kv' }, h('span', null, '已运行'), h('span', null, state.startedAt ? mspUptimeText(state.startedAt) : '—')),
+          h('div', { className: 'dcon-kv' }, h('span', null, '节点策略'), h('span', null, policyText)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '待处理输入'), h('span', null, `${pending.length} 项`)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '长任务'), h('span', null, longTaskText)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '信号路由'), h('span', null, signalText)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '通知'), h('span', null, `审批${notify.approval ? '开' : '关'} · 提问${notify.question ? '开' : '关'} · 完成${notify.turnEnd ? '开' : '关'}`)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '最近调用'), h('span', null, callsText)),
+          h('div', { className: 'dcon-kv' }, h('span', null, '注册错误'), h('span', null, registrationErrors.length === 0 ? '无' : `${registrationErrors.length} 条`)),
+          registrationErrors.length > 0
+            ? h('p', { className: 'dcon-warnbox', role: 'alert' }, registrationErrors.slice(-3).map((item) => typeof item === 'string' ? item : JSON.stringify(item)).join('；'))
+            : null,
+          state.lastNotify ? h('div', { className: 'dcon-meta' }, `最近通知：${state.lastNotify.title ?? state.lastNotify.kind ?? '—'}`, state.lastNotify.reason ? `（${state.lastNotify.reason}）` : null) : null));
+    }
+
+    function MspPendingCard({ item, busy, onAnswer }) {
+      const [text, setText] = useState('');
+      const isConfirm = item.kind === 'confirmation';
+      return h('div', { className: 'dcon-item' },
+        h('div', { className: 'dcon-item-title' },
+          item.agent,
+          h('span', { className: 'dcon-badge info' }, item.kind),
+          h('code', { className: 'dcon-code' }, String(item.taskId ?? '').slice(0, 16))),
+        h('div', { className: 'dcon-item-desc' }, item.summary || '（无摘要）'),
+        isConfirm
+          ? h('div', { className: 'dcon-actions' },
+            h('button', { type: 'button', className: 'dcon-btn', disabled: busy, onClick: () => onAnswer(item, { approved: true }) }, '确认'),
+            h('button', { type: 'button', className: 'dcon-btn dcon-btn2', disabled: busy, onClick: () => onAnswer(item, { approved: false }) }, '取消'))
+          : h('div', { className: 'dcon-msp-pending-form' },
+            h('input', {
+              className: 'dcon-input', value: text, placeholder: '输入回答',
+              onChange: (event) => setText(event.target.value),
+            }),
+            h('button', {
+              type: 'button', className: 'dcon-btn', disabled: busy || !text.trim(),
+              onClick: () => onAnswer(item, { answer: text }),
+            }, '发送')));
+    }
+
+    function MspPeerRow({ peer, disabled, busy, onToggleNode }) {
+      const tools = Array.isArray(peer.tools) ? peer.tools : [];
+      const a2a = Array.isArray(peer.a2aSkills) ? peer.a2aSkills : [];
+      const enabled = !disabled;
+      return h('div', { className: 'dcon-item' },
+        h('div', { className: 'dcon-item-top' },
+          h('div', { className: 'dcon-item-main' },
+            h('div', { className: 'dcon-item-title' },
+              h(StatusDot, { tone: peer.connected ? 'ok' : 'warn' }, peer.connected ? '在线' : '离线'),
+              peer.nodeId,
+              peer.agent ? h('span', { className: 'dcon-badge info', title: 'A2A agent：可委托任务' }, `A2A ×${a2a.length}`) : null),
+            h('div', { className: 'dcon-meta' },
+              h('span', null, '端点 ', h('code', { className: 'dcon-code' }, mspEndpointText(peer.endpoint)))),
+            tools.length === 0 && a2a.length === 0
+              ? h('div', { className: 'dcon-hint' }, '这个节点没有宣告工具或技能')
+              : h('div', { className: 'dcon-meta' },
+                tools.map((tool) => h('span', {
+                  key: tool.dshName,
+                  className: 'dcon-badge',
+                  title: tool.description || tool.dshName,
+                }, tool.mspName + (tool.params?.length ? `(${tool.params.join(', ')})` : ''))),
+                a2a.map((skill) => h('span', {
+                  key: 'a2a-' + skill, className: 'dcon-badge info', title: 'A2A 技能（委托目标用）',
+                }, 'a2a:' + skill)))),
+          h('div', { className: 'dcon-msp-node-actions' },
+            h('label', { className: 'dcon-switch', title: '关闭后断开该节点、并摘掉它的工具' },
+              h('input', {
+                type: 'checkbox', checked: enabled, disabled: busy === peer.nodeId,
+                onChange: () => onToggleNode(peer.nodeId, !enabled),
+              }),
+              enabled ? '已启用' : '已禁用'))));
+    }
+
+    function MspDisabledRow({ item, busy, onToggleNode }) {
+      return h('div', { className: 'dcon-item' },
+        h('div', { className: 'dcon-item-top' },
+          h('div', { className: 'dcon-item-main' },
+            h('div', { className: 'dcon-item-title' }, h(StatusDot, { tone: 'muted' }, '已禁用'), item.nodeId),
+            h('div', { className: 'dcon-meta' },
+              h('span', null, '端点 ', h('code', { className: 'dcon-code' }, item.host && item.port ? `${item.host}:${item.port}` : '端点未知'))),
+            h('div', { className: 'dcon-hint' }, '已关闭：连接断开、工具已摘除。点右侧开关重新启用。')),
+          h('div', { className: 'dcon-msp-node-actions' },
+            h('label', { className: 'dcon-switch', title: '重新启用：恢复连接、挂回它的工具' },
+              h('input', {
+                type: 'checkbox', checked: false, disabled: busy === item.nodeId,
+                onChange: () => onToggleNode(item.nodeId, true),
+              }),
+              '已禁用'))));
+    }
+
+    function MspSignalRulesCore({ config, stats, observed, sessionOptions, currentId, busy, error, onSave }) {
+      const [match, setMatch] = useState('');
+      const [session, setSession] = useState('');
+      const [throttle, setThrottle] = useState('2000');
+      const [deliver, setDeliver] = useState('context');
+      const rules = Array.isArray(config?.rules) ? config.rules : [];
+      const signalsSeen = Array.isArray(observed) ? observed : [];
+      const canAdd = match.trim().length > 0 && session.trim().length > 0;
+      const labelOf = (id) => sessionOptions.find((option) => option.id === id)?.label || id;
+      const add = () => {
+        if (!canAdd) return;
+        onSave({
+          ...config,
+          rules: [...rules, {
+            match: match.trim(),
+            session: session.trim(),
+            deliver,
+            throttleMs: Number(throttle) > 0 ? Number(throttle) : 2000,
+          }],
+        });
+        setMatch('');
+      };
+      const remove = (index) => {
+        onSave({ ...config, rules: rules.filter((_, current) => current !== index) });
+      };
+      return h('div', { className: 'dcon-card' },
+        h('div', { className: 'dcon-card-head' },
+          h('h4', null, '信号路由（进对话）', h('span', { className: 'dcon-badge info' }, 'inbound')),
+          h('label', { className: 'dcon-switch', title: '关闭后所有规则都不生效' },
+            h('input', {
+              type: 'checkbox', checked: Boolean(config?.inbound), disabled: busy === 'signals',
+              onChange: () => onSave({ ...config, inbound: !config?.inbound }),
+            }),
+            config?.inbound ? '开' : '关')),
+        stats ? h('div', { className: 'dcon-meta' },
+          `收 ${stats.received ?? 0} · 投 ${stats.injected ?? 0} · 丢 ${stats.dropped ?? 0}`) : null,
+        stats?.lastDrop ? h('p', { className: 'dcon-hint' }, `最近丢弃：${stats.lastDrop}`) : null,
+        error ? h('p', { className: 'dcon-warnbox', role: 'alert' }, error) : null,
+        rules.length === 0
+          ? h('div', { className: 'dcon-empty' }, '还没有规则。信号不会进对话。')
+          : h('div', { className: 'dcon-list' }, rules.map((rule, index) => h('div', {
+            key: `${rule.match}|${index}`, className: 'dcon-item',
+          },
+            h('div', { className: 'dcon-item-top' },
+              h('div', { className: 'dcon-item-main' },
+                h('div', { className: 'dcon-item-title' },
+                  h('code', { className: 'dcon-code' }, rule.match),
+                  '→',
+                  h('span', { className: 'dcon-badge info', title: rule.session }, labelOf(rule.session)),
+                  h('span', { className: 'dcon-badge' }, mspDeliverLabel(rule.deliver)),
+                  h('span', { className: 'dcon-hint' }, `每 ${Math.round((rule.throttleMs ?? 2000) / 1000)}s 最多 1 条`)),
+                h('div', { className: 'dcon-item-desc' },
+                  (rule.deliver ?? 'context') === 'context'
+                    ? '静默投递：排到下一次交互，不额外消耗 token'
+                    : '唤醒型投递：会触发模型处理')),
+              h('button', {
+                type: 'button', className: 'dcon-btn dcon-btn2', disabled: busy === 'signals',
+                onClick: () => remove(index),
+              }, '删除'))))),
+        h('div', { className: 'dcon-msp-form' },
+          h('input', {
+            className: 'dcon-input dcon-msp-input-path', value: match, list: 'dcon-msp-signal-paths',
+            onChange: (event) => setMatch(event.target.value), placeholder: 'sensor.soil.**',
+            title: '信号路径通配：* 恰好一段，** 零到多段',
+          }),
+          h('datalist', { id: 'dcon-msp-signal-paths' }, signalsSeen.slice(0, 40).map((item) => h('option', { key: item.path, value: item.path }))),
+          h('input', {
+            className: 'dcon-input dcon-msp-input-session', value: session, list: 'dcon-msp-signal-sessions',
+            onChange: (event) => setSession(event.target.value),
+            placeholder: '目标会话（可搜标题）',
+            title: sessionOptions.length > 0 ? '输入会话标题或 id；下拉里是全部会话，当前会话带「当前」前缀' : '输入会话 id',
+          }),
+          h('datalist', { id: 'dcon-msp-signal-sessions' }, sessionOptions.map((option) => h('option', {
+            key: option.id, value: option.id, label: option.current ? `当前 · ${option.label}` : option.label,
+          }))),
+          currentId ? h('button', {
+            type: 'button', className: 'dcon-btn dcon-btn2', title: currentId, onClick: () => setSession(currentId),
+          }, '用当前会话') : null,
+          h('select', {
+            className: 'dcon-select', value: deliver, onChange: (event) => setDeliver(event.target.value),
+            title: '静默：排到下一次交互；插下一段 / 开新回合：会唤醒模型',
+          }, MSP_DELIVER_OPTIONS.map((option) => h('option', { key: option.value, value: option.value }, option.label))),
+          h('input', {
+            className: 'dcon-input dcon-msp-input-throttle', value: throttle,
+            onChange: (event) => setThrottle(event.target.value), placeholder: '2000',
+            title: '同一规则的最小投递间隔（毫秒）',
+          }),
+          h('button', { type: 'button', className: 'dcon-btn', disabled: !canAdd || busy === 'signals', onClick: add }, '添加')),
+        h('p', { className: 'dcon-hint' }, '静默投递会作为一行上下文排进目标会话，等下一次交互才带上；选唤醒型则立即触发模型处理。'),
+        signalsSeen.length > 0 ? h('div', null,
+          h('p', { className: 'dcon-hint' }, '最近见过的信号（点一下填入匹配）'),
+          h('div', { className: 'dcon-msp-observed' }, signalsSeen.slice(0, 12).map((item) => h('button', {
+            key: item.path, type: 'button', className: 'dcon-chip',
+            title: `${item.node} · ${item.count} 次 · 键: ${(item.keys ?? []).join(', ') || '-'}`,
+            onClick: () => setMatch(item.path),
+          }, item.path)))) : null);
+    }
+
+    function MspSignalRulesWithTitles(props) {
+      const state = (props.useSessions((snapshot) => snapshot) ?? {});
+      const rows = state.byId ?? {};
+      const ids = Array.isArray(state.ids) ? state.ids : [];
+      const sessionOptions = ids.map((id) => ({
+        id,
+        label: rows[id]?.displayTitle || id,
+        current: id === state.current,
+      }));
+      return h(MspSignalRulesCore, {
+        ...props,
+        sessionOptions: sessionOptions.length > 0 ? sessionOptions : props.sessions.map((id) => ({ id, label: id })),
+        currentId: state.current ?? props.currentId,
+      });
+    }
+
+    function MspSignalRules(props) {
+      return props.useSessions
+        ? h(MspSignalRulesWithTitles, props)
+        : h(MspSignalRulesCore, {
+          ...props,
+          sessionOptions: props.sessions.map((id) => ({ id, label: id })),
+        });
+    }
+
+    function MspNetworkView({
+      state, error, busy, signalError, onReload, onToggleNode, onSaveSignals, onToggleNotify, onAnswer, useSessions,
+    }) {
+      if (state === null) {
+        return h('div', { className: 'dcon-inner' },
+          error
+            ? h(MspErrorCard, { error, onReload })
+            : h('div', { className: 'dcon-empty' }, '正在读取 MSP 网络状态…'));
+      }
+      const peers = Array.isArray(state.peers) ? state.peers : [];
+      const calls = Array.isArray(state.calls) ? state.calls : [];
+      const discovered = Array.isArray(state.discovered) ? state.discovered : [];
+      const disabledNodes = new Set((state.policy && state.policy.exclude) || []);
+      const liveIds = new Set(peers.map((peer) => peer.nodeId));
+      const disabledOnly = discovered.filter((item) => item.nodeId !== state.selfId && disabledNodes.has(item.nodeId) && !liveIds.has(item.nodeId));
+      const connectedCount = peers.filter((peer) => peer.connected).length;
+      const totalTools = mspToolCountOf(state);
+      const agentCount = peers.filter((peer) => peer.agent === true).length;
+      const pending = Array.isArray(state.pendingInputs) ? state.pendingInputs : [];
+      return h('div', { className: 'dcon-inner' },
+        error ? h('div', { className: 'dcon-warnbox', role: 'alert' }, `MSP 状态刷新失败：${error}`) : null,
+        h('div', { className: 'dcon-infobox' },
+          `MSP 网络：${connectedCount}/${peers.length} 节点在线`
+          + (disabledOnly.length ? ` · ${disabledOnly.length} 个已禁用` : '')
+          + ` · ${totalTools} 个工具 · ${agentCount} 个 agent · `,
+          h('code', { className: 'dcon-code' }, state.nodesDir || '未设置发现目录')),
+        pending.length > 0 ? h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' },
+            h('h4', null, '待处理输入', h('span', { className: 'dcon-badge warn' }, String(pending.length)))),
+          h('div', { className: 'dcon-list' }, pending.map((item) => h(MspPendingCard, {
+            key: item.taskId, item, busy: busy === item.taskId, onAnswer,
+          })))) : null,
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' }, h('h4', null, '节点 / 工具关系')),
+          h(MspGraph, { graph: state.graph, selfId: state.selfId }),
+          h('p', { className: 'dcon-hint' },
+            '实线 = 我们自己的连接；绿线 = 对端自报；虚线 = 推断（同目录且都连上我们）。协议里没有「谁的邻居是谁」的查询，所以节点之间的边只能靠自报或推断。')),
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' }, h('h4', null, '权限与工具')),
+          peers.length === 0 && disabledOnly.length === 0
+            ? h('div', { className: 'dcon-empty' }, '当前没有连上任何节点。')
+            : h('div', { className: 'dcon-list' },
+              peers.map((peer) => h(MspPeerRow, {
+                key: peer.key ?? peer.nodeId, peer, disabled: disabledNodes.has(peer.nodeId), busy, onToggleNode,
+              })),
+              disabledOnly.map((item) => h(MspDisabledRow, { key: 'off-' + item.nodeId, item, busy, onToggleNode })))),
+        h(MspSignalRules, {
+          config: state.signalConfig ?? { inbound: false, rules: [] },
+          stats: state.signals,
+          observed: Array.isArray(state.observedSignals) ? state.observedSignals : [],
+          sessions: Array.isArray(state.sessions) ? state.sessions : [],
+          busy,
+          error: signalError,
+          onSave: onSaveSignals,
+          useSessions: typeof useSessions === 'function' ? useSessions : undefined,
+        }),
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' }, h('h4', null, '通知（有事弹到灵动岛）')),
+          MSP_NOTIFY_ITEMS.map((item) => {
+            const on = (state.notify || {})[item.key] === true;
+            return h('div', { key: item.key, className: 'dcon-kv' },
+              h('span', null, item.label + (item.hint ? ' · ' + item.hint : '')),
+              h('label', { className: 'dcon-switch' },
+                h('input', {
+                  type: 'checkbox', checked: on, disabled: busy === `notify:${item.key}`,
+                  onChange: () => onToggleNotify(item.key, !on),
+                }),
+                on ? '开' : '关'));
+          }),
+          h('p', { className: 'dcon-hint' }, '选择保存到 ~/.dsh/dsh-msp/notify.json，重启后保持。')),
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' },
+            h('h4', null, '最近调用'),
+            h('span', { className: 'dcon-count' }, `${calls.length} 条`)),
+          calls.length === 0
+            ? h('div', { className: 'dcon-empty' }, '还没有调用记录。')
+            : h('div', null,
+              calls.slice().reverse().map((call, index) => h('div', { key: `${call.at}-${index}`, className: 'dcon-msp-call' },
+                h('span', { className: 'dcon-code' }, new Date(call.at).toLocaleTimeString()),
+                h('span', { className: 'dcon-badge' }, call.nodeId),
+                h('span', { className: 'dcon-code' }, call.dshName),
+                h('span', { className: call.ok ? 'dcon-ok' : 'dcon-badge bad' }, call.ok ? `${call.ms}ms` : (call.error || '失败')))))),
+        h('div', { className: 'dcon-card' },
+          h('div', { className: 'dcon-card-head' },
+            h('h4', null, '发现目录'),
+            h('span', { className: 'dcon-count' }, `${discovered.length} 个声明`)),
+          discovered.length === 0
+            ? h('span', { className: 'dcon-hint' }, '（空）')
+            : h('div', { className: 'dcon-meta' }, discovered.map((item) => h('span', { key: item.nodeId, className: 'dcon-tag' },
+              item.nodeId, h('span', { className: 'dcon-hint' }, ` ${item.ageSeconds}s`))))));
+    }
+
+    function ConnectorsPanel(props) {
       const [tab, setTab] = useState('overview');
-      const [demoItems, setItems] = useState(() => cloneItems([...INITIAL_ITEMS, ...PENS_ITEMS]));
       const [query, setQuery] = useState('');
       const [filter, setFilter] = useState('all');
-      const [inspectedId, setInspectedId] = useState(null);
-      const [dirty, setDirty] = useState(false);
       const [toast, setToast] = useState('');
-      const [modalCat, setModalCat] = useState(null);
-
-      const [google, setGoogle] = useState(null);
-      const [googleError, setGoogleError] = useState('');
-      const [running, setRunning] = useState(false);
-      const request = useRef({ sequence: 0, writing: false });
-      const callGoogle = async (path) => {
-        const state = request.current;
-        if (state.writing) return;
-        const writing = path !== 'status';
-        const sequence = ++state.sequence;
-        state.writing = writing;
-        if (writing) setRunning(true);
-        try {
-          const reply = await window.fetch('/dsh-connectors/api/google/' + path, {
-            method: writing ? 'POST' : 'GET', cache: 'no-store',
-          });
-          const result = await reply.json();
-          if (!reply.ok) throw new Error(result.error ?? 'Google 连接请求失败');
-          if (sequence !== state.sequence) return;
-          setGoogle(result);
-          setGoogleError('');
-        } catch (error) {
-          if (sequence === state.sequence) setGoogleError(error.message);
-        } finally {
-          if (writing) {
-            state.writing = false;
-            setRunning(false);
-          }
-        }
-      };
-      useEffect(() => {
-        const refresh = () => { void callGoogle('status'); };
-        refresh();
-        const timer = setInterval(refresh, 3000);
-        return () => {
-          clearInterval(timer);
-          request.current.sequence++;
-        };
-      }, []);
+      const useSessions = props?.useSessions;
       const [skillState, setSkillState] = useState(null);
       const [skillError, setSkillError] = useState('');
       const [skillBusy, setSkillBusy] = useState('');
@@ -1437,6 +1885,119 @@ window.__ModuleLoader__.load({
           });
         });
       }, []);
+      // PENS 快照由面板统一持有：页签徽标、状态点和 PENS 页共用同一份，避免各拉一遍。
+      const [pensSnap, setPensSnap] = useState(null);
+      const [pensLoading, setPensLoading] = useState(true);
+      const refreshPens = async () => {
+        setPensLoading(true);
+        const next = await fetchPensSnapshot();
+        setPensSnap(next);
+        setPensLoading(false);
+        return next;
+      };
+      useEffect(() => {
+        let alive = true;
+        fetchPensSnapshot().then((next) => {
+          if (!alive) return;
+          setPensSnap(next);
+          setPensLoading(false);
+        });
+        return () => { alive = false; };
+      }, []);
+      const [msp, setMsp] = useState(null);
+      const [mspError, setMspError] = useState('');
+      const [mspBusy, setMspBusy] = useState(null);
+      const [mspSignalError, setMspSignalError] = useState('');
+      const refreshMsp = async () => {
+        try {
+          const reply = await window.fetch('/msp/state', { headers: { accept: 'application/json' }, cache: 'no-store' });
+          if (!reply.ok) throw new Error('HTTP ' + reply.status);
+          const result = await reply.json();
+          if (result?.ok === false) throw new Error(result.error || '读取 MSP 状态失败');
+          setMsp(result);
+          setMspError('');
+        } catch (error) {
+          setMspError(String(error?.message ?? error));
+        }
+      };
+      useEffect(() => {
+        void refreshMsp();
+        const timer = setInterval(() => { void refreshMsp(); }, 3000);
+        return () => clearInterval(timer);
+      }, []);
+      const mspPost = async (path, body) => {
+        const reply = await window.fetch(path, {
+          method: 'POST',
+          cache: 'no-store',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        let result = null;
+        try {
+          result = await reply.json();
+        } catch {
+          /* 不合法 JSON 或空响应统一转成人话错误 */
+        }
+        if (!reply.ok || result?.ok === false) {
+          const rejected = Array.isArray(result?.rejected) && result.rejected.length > 0 ? '：' + result.rejected.join('；') : '';
+          throw new Error((result?.error ?? ('HTTP ' + reply.status)) + rejected);
+        }
+        return result;
+      };
+      const updateMsp = (result) => {
+        if (result?.ok === true) setMsp((prev) => (prev ? { ...prev, ...result } : result));
+      };
+      const toggleNode = async (nodeId, enabled) => {
+        setMspBusy(nodeId);
+        try {
+          updateMsp(await mspPost('/msp/node', { nodeId, enabled }));
+          setMspError('');
+        } catch (error) {
+          setMspError(String(error?.message ?? error));
+        } finally {
+          setMspBusy(null);
+        }
+      };
+      const toggleNotify = async (key, enabled) => {
+        setMspBusy('notify:' + key);
+        try {
+          updateMsp(await mspPost('/msp/notify', { key, enabled }));
+          setMspError('');
+        } catch (error) {
+          setMspError(String(error?.message ?? error));
+        } finally {
+          setMspBusy(null);
+        }
+      };
+      const saveSignals = async (next) => {
+        setMspBusy('signals');
+        setMspSignalError('');
+        try {
+          updateMsp(await mspPost('/msp/signals', next));
+        } catch (error) {
+          setMspSignalError(String(error?.message ?? error));
+        } finally {
+          setMspBusy(null);
+        }
+      };
+      const answerPending = async (item, payload) => {
+        setMspBusy(item.taskId);
+        try {
+          updateMsp(await mspPost('/msp/a2a/answer', {
+            agent: item.agent,
+            taskId: item.taskId,
+            requestId: item.requestId,
+            kind: item.kind,
+            ...payload,
+          }));
+          setMspError('');
+          await refreshMsp();
+        } catch (error) {
+          setMspError(String(error?.message ?? error));
+        } finally {
+          setMspBusy(null);
+        }
+      };
       const skillAction = async (path, body, method = 'POST') => {
         setSkillBusy(path);
         setSkillError('');
@@ -1515,80 +2076,47 @@ window.__ModuleLoader__.load({
           setSkillError(error.message);
         }
       };
-      const skillItems = useMemo(() => (skillState?.skills ?? []).map((skill) => ({
-        id: 'skill:' + skill.name,
-        category: 'skills',
-        name: skill.name,
-        source: sourceLabel(skill),
-        transport: kindLabel(skill.kind),
-        endpoint: skill.path ?? '（运行时注册）',
-        scope: skill.reason ?? '可管理',
-        status: skill.modelInvocable ? 'ready' : 'stopped',
-        enabled: skill.modelInvocable,
-        editable: skill.editable === true,
-        capabilities: [],
-        description: skill.description,
-      })), [skillState]);
-      const items = useMemo(() => [...demoItems, ...skillItems, ...(google ? [
-        { name: 'Gmail', category: 'builtin', enabled: google.gmail.granted && google.gmail.enabled },
-        { name: 'Google Calendar', category: 'builtin', enabled: google.calendar.granted && google.calendar.enabled },
-      ] : [])], [demoItems, skillItems, google]);
       // MCP 标签始终在：没接入时页内给空态，不把入口藏起来。
       const visibleTab = tab;
 
       const notify = (msg) => setToast(msg);
 
-      const counts = useMemo(() => {
-        const mine = (catId) => items.filter((x) => x.category === catId && (catId !== 'skills' || x.editable));
-        const result = { overview: 0 };
-        for (const cat of CATEGORIES) {
-          result[cat.id] = cat.id === 'mcp' ? (mcpStats?.total ?? 0) : mine(cat.id).length;
-          result.overview += cat.id === 'mcp' ? (mcpStats?.total ?? 0) : mine(cat.id).length;
-        }
-        return result;
-      }, [items, mcpStats]);
-
-      /* 页头的状态条与概览卡片共用这一份口径。 */
-      const categoryStats = (catId) => {
-        if (catId === 'mcp') return { active: mcpStats?.enabled ?? 0, total: mcpStats?.total ?? 0 };
-        const list = items.filter((x) => x.category === catId && (catId !== 'skills' || x.editable));
-        return { active: list.filter((x) => x.enabled).length, total: list.length };
-      };
-
-      const toggleItem = (id) => {
-        setItems((prev) => prev.map((item) => {
-          if (item.id !== id) return item;
-          const nextEnabled = !item.enabled;
-          notify(`预览切换：${item.name} 已${nextEnabled ? '启用' : '停用'}（未接入宿主）`);
-          return {
-            ...item,
-            enabled: nextEnabled,
-            status: nextEnabled ? (item.status === 'stopped' ? 'standby' : item.status) : 'stopped',
-          };
-        }));
-        setDirty(true);
-      };
-
-      const resetDemo = () => {
-        setItems(cloneItems([...INITIAL_ITEMS, ...PENS_ITEMS]));
-        setQuery('');
-        setFilter('all');
-        setInspectedId(null);
-        setDirty(false);
-        notify('已恢复默认示例数据');
-      };
-
-      const handlePing = (item) => {
-        notify(`纯页面预览：「${item.name}」暂未接宿主后端探活`);
-      };
-
-      const handleCreate = (entry) => {
-        setItems((prev) => [entry, ...prev]);
-        setDirty(true);
-        setModalCat(null);
-        setTab(entry.category);
-        notify(`已添加预览条目：${entry.name}`);
-      };
+      const peers = mspPeersOf(msp);
+      const onlinePeers = peers.filter((peer) => peer.connected).length;
+      const mappedTools = mspToolCountOf(msp);
+      const visibleSkills = (skillState?.skills ?? []).filter(isVisibleSkill);
+      const enabledSkills = visibleSkills.filter((skill) => skill.modelInvocable).length;
+      const pensAbilityCount = Array.isArray(pensSnap?.abilities) ? pensSnap.abilities.length : 0;
+      const pensSkillCount = Array.isArray(pensSnap?.skills) ? pensSnap.skills.length : 0;
+      const counts = useMemo(() => ({
+        mspcore: mappedTools,
+        skills: visibleSkills.length,
+        mcp: mcpStats?.total ?? 0,
+        msp: peers.length,
+        pens: pensAbilityCount,
+      }), [mappedTools, visibleSkills.length, mcpStats, peers.length, pensAbilityCount]);
+      const headerDots = [
+        {
+          key: 'mspcore',
+          tone: msp ? (peers.length === 0 ? 'muted' : onlinePeers > 0 ? 'ok' : 'warn') : mspError ? 'bad' : 'muted',
+          text: msp ? `MSP ${onlinePeers}/${peers.length} 节点` : mspError ? 'MSP 读取失败' : 'MSP 读取中',
+        },
+        {
+          key: 'skills',
+          tone: visibleSkills.length === 0 ? 'muted' : enabledSkills > 0 ? 'ok' : 'warn',
+          text: `DIVA 技能 ${enabledSkills}/${visibleSkills.length}`,
+        },
+        {
+          key: 'mcp',
+          tone: (mcpStats?.total ?? 0) === 0 ? 'muted' : (mcpStats?.enabled ?? 0) > 0 ? 'ok' : 'warn',
+          text: `DIVA MCP ${mcpStats?.enabled ?? 0}/${mcpStats?.total ?? 0}`,
+        },
+        {
+          key: 'pens',
+          tone: pensSnap ? (pensSnap.online ? (pensAbilityCount > 0 ? 'ok' : 'muted') : 'warn') : 'muted',
+          text: pensSnap ? (pensSnap.online ? `PENS ${pensAbilityCount} 能力 · ${pensSkillCount} 技能` : 'PENS 离线') : 'PENS 读取中',
+        },
+      ];
 
       const onTabKeyDown = (event, index) => {
         if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
@@ -1599,8 +2127,6 @@ window.__ModuleLoader__.load({
         setTab(TABS[nextIndex][0]);
       };
 
-      const activeCategory = CATEGORIES.find((c) => c.id === visibleTab);
-
       return h('div', { className: 'dcon-panel' },
         h('div', { className: 'dcon-app' },
           h('div', { className: 'dcon-head' },
@@ -1610,16 +2136,15 @@ window.__ModuleLoader__.load({
                 h('h3', { className: 'dcon-title' },
                   t('title'),
                   h('span', { className: 'dcon-badge' }, `v${PLUGIN_VERSION}`),
-                  h('span', { className: 'dcon-badge info' }, '配置与预览')),
+                  h('span', { className: 'dcon-badge info' }, '配置与运行态')),
                 h('p', { className: 'dcon-sub' }, t('sub'))),
               // 状态条靠右下：挤在标题里会被压成 16px 宽的胶囊、文字溢出裁掉。
               h('div', { className: 'dcon-dots' },
-                CATEGORIES.map((cat) => {
-                  const stats = categoryStats(cat.id)
+                headerDots.map((dot) => {
                   return h(StatusDot, {
-                    key: cat.id,
-                    tone: stats.total === 0 ? 'muted' : stats.active > 0 ? 'ok' : 'warn',
-                  }, `${cat.dotLabel} ${stats.active}/${stats.total}`)
+                    key: dot.key,
+                    tone: dot.tone,
+                  }, dot.text)
                 })))),
           h('div', { className: 'dcon-tabs', role: 'tablist', 'aria-label': t('title') },
             TABS.map(([id, label], idx) => h('button', {
@@ -1634,10 +2159,10 @@ window.__ModuleLoader__.load({
               onKeyDown: (e) => onTabKeyDown(e, idx),
             },
               label,
-              h('span', { className: 'dcon-tab-count' }, String(counts[id] ?? 0))))),
+              id === 'overview' ? null : h('span', { className: 'dcon-tab-count' }, String(counts[id] ?? 0))))),
           h('div', { className: 'dcon-body', role: 'tabpanel', 'aria-labelledby': `dcon-tab-${visibleTab}` },
-            visibleTab === 'builtin'
-              ? h(GoogleSettings, { data: google, action: callGoogle, running, error: googleError })
+            visibleTab === 'mspcore'
+              ? h(MspCoreView, { state: msp, error: mspError, onReload: refreshMsp })
               : visibleTab === 'skills'
               ? h(SkillsView, {
                 state: skillState,
@@ -1659,48 +2184,37 @@ window.__ModuleLoader__.load({
                 onCancelEdit: () => setSkillEditor(null),
               })
               : visibleTab === 'mcp'
-              ? h(McpPage, { onStats: setMcpStats })
-              : visibleTab === 'pens'
-              ? h(PensView)
-              : activeCategory
-              ? h(CategoryView, {
-                category: activeCategory,
-                items,
-                query,
-                onQueryChange: setQuery,
-                filter,
-                onFilterChange: setFilter,
-                onToggle: toggleItem,
-                onInspect: setInspectedId,
-                inspectedId,
-                onPing: handlePing,
-                onOpenAdd: (catId) => setModalCat(catId),
+              ? h(McpPage, { onStats: setMcpStats, pensSnapshot: pensSnap })
+              : visibleTab === 'msp'
+              ? h(MspNetworkView, {
+                state: msp,
+                error: mspError,
+                busy: mspBusy,
+                signalError: mspSignalError,
+                onReload: refreshMsp,
+                onToggleNode: toggleNode,
+                onSaveSignals: saveSignals,
+                onToggleNotify: toggleNotify,
+                onAnswer: answerPending,
+                useSessions,
               })
+              : visibleTab === 'pens'
+              ? h(PensView, { snapshot: pensSnap, loading: pensLoading, onRefresh: refreshPens })
               : h(OverviewView, {
-                items,
+                msp,
+                mspError,
+                skillState,
                 mcpStats,
+                pensSnapshot: pensSnap,
                 onGoTab: setTab,
-                onOpenAdd: () => setModalCat('msp'),
               })),
-          visibleTab === 'overview' || visibleTab === 'builtin' || visibleTab === 'skills' || visibleTab === 'pens' ? null : h('div', { className: 'dcon-foot' },
-            visibleTab === 'mcp'
-              ? null
-              : h('button', { type: 'button', className: 'dcon-btn', onClick: () => setModalCat(activeCategory ? activeCategory.id : 'msp') }, t('addBtn')),
-            visibleTab === 'mcp'
-              ? null
-              : h('button', { type: 'button', className: 'dcon-btn dcon-btn2', onClick: resetDemo, disabled: !dirty && !query && filter === 'all' }, t('resetBtn')),
-            h('span', { className: 'spacer' }),
-            visibleTab === 'mcp'
-              ? h('span', { className: 'dcon-ok' }, '写操作即时生效；页面每 5 秒自动跟上宿主')
-              : dirty ? h('span', { className: 'dcon-dirty' }, t('dirtyLabel')) : h('span', { className: 'dcon-ok' }, t('savedLabel'))),
-          toast ? h('div', { className: 'dcon-toast-f', role: 'status', 'aria-live': 'polite' }, toast) : null,
-          modalCat
-            ? h(AddPreviewModal, {
-              defaultCategory: modalCat,
-              onClose: () => setModalCat(null),
-              onCreate: handleCreate,
-            })
+          visibleTab === 'mcp'
+            ? h('div', { className: 'dcon-foot' },
+              h('span', { className: 'spacer' }),
+              h('span', { className: 'dcon-ok' }, '写操作即时生效；页面每 5 秒自动跟上宿主'))
             : null,
+          toast ? h('div', { className: 'dcon-toast-f', role: 'status', 'aria-live': 'polite' }, toast) : null,
+          
           skillCreate
             ? h(CreateSkillModal, {
               busy: Boolean(skillBusy),

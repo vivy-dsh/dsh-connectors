@@ -140,6 +140,7 @@ export function createSkillsManager({ dshHome, cwd, service }) {
     const modelInvocable = data ? !disabledModel : summary.invocation.modelInvocable
     const userInvocable = data ? !disabledUser : summary.invocation.userInvocable
     const reason = managed ? null
+      : summary.provider === 'harness-owner' ? '由 continual-harness 发布并固化为不可变版本，面板只读'
       : !exists ? '由插件在运行时注册，没有可写的 SKILL.md'
       : '不在我的技能目录（DSH_HOME/skills）里，面板只读'
     return {
