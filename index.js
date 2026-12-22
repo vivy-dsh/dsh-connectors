@@ -42,7 +42,8 @@ export function apply(ctx) {
     if (!/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(host)) {
       return { status: 403, error: '只接受本机访问' }
     }
-    const rejection = connection.requestRejection(req)
+    if (!connection) return { status: 503, error: '会话验证不可用' }
+    const rejection = typeof connection.requestRejection === 'function' ? connection.requestRejection(req) : undefined
     if (rejection != null && rejection !== false) {
       return { status: typeof rejection === 'number' ? rejection : 403, error: '会话未通过验证' }
     }
